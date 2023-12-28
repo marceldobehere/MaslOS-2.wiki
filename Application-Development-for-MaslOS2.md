@@ -573,6 +573,24 @@ struct GenericMessagePacket
 };
 ```
 
+The MessagePacketType enum looks like this:
+```
+enum MessagePacketType : uint8_t
+{
+    NONE,
+    GENERIC_DATA,
+    GENERIC_MESSAGE,
+    KEY_EVENT,
+    MOUSE_EVENT,
+    WINDOW_BUFFER_EVENT,
+    WINDOW_CREATE_EVENT,
+    WINDOW_DELETE_EVENT,
+    WINDOW_GET_EVENT,
+    WINDOW_SET_EVENT,
+    STDIO_INIT_EVENT
+};
+```
+
 You can also send/get specific packets and convert them to/from generic packets.
 
 Most of the time you will not need to worry about them though.
