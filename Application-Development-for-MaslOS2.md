@@ -486,6 +486,8 @@ StdioInst* initStdioClient(uint64_t pid);
 ## Random
 There are a few methods for getting random values can be found in `<libm/rnd/rnd.h>`
 
+The programs generate their own random numbers but start with a random seed provided by the kernel.
+
 The methods are in the `RND` namespace.
 
 ```cpp    
@@ -494,6 +496,11 @@ double RandomDouble();
 
 uint64_t RandomInt();
 // Will get a random 64 bit Integer.
+```
+
+You can also get a fully random 64 bit integer from the kernel using a syscall:
+```cpp
+uint64_t randomUint64();
 ```
 
 ## Time / RTC
@@ -600,9 +607,108 @@ double approx_integral(double (*f)(double), double a, double b, double precision
 ```
 
 
-## File IO
+## Filesystem
+You can interact with the filesystem with several syscalls.
+
+The syscalls are located in `<libm/syscallManager.h>`.
+
+```cpp
+bool fsCreateFile(const char* path);
+bool fsCreateFileWithSize(const char* path, uint64_t size);
+bool fsCreateFolder(const char* path);
+
+bool fsDeleteFile(const char* path);
+bool fsDeleteFolder(const char* path);
+
+bool fsRenameFile(const char* path, const char* newPath);
+bool fsRenameFolder(const char* path, const char* newPath);
+
+bool fsCopyFile(const char* path, const char* newPath);
+bool fsCopyFolder(const char* path, const char* newPath);
+
+bool fsFileExists(const char* path);
+bool fsFolderExists(const char* path);
+
+const char** fsGetFilesInPath(const char* path, uint64_t* count);
+const char** fsGetFoldersInPath(const char* path, uint64_t* count);
+const char** fsGetDrivesInRoot(uint64_t* count);
+
+FsInt::FileInfo* fsGetFileInfo(const char* path);
+FsInt::FolderInfo* fsGetFolderInfo(const char* path);
+
+bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t start, uint64_t byteCount);
+
+bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t byteCount);
+bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
+
+bool fsReadFile(const char* path, void** buffer, uint64_t* byteCount);
+```
 
 ## Syscalls
+There are several syscalls that have been covered already.
+
+The syscalls are located in `<libm/syscallManager.h>`.
+
+Here are the remaining ones:
+
+### Environment
+```cpp
+int getArgC();
+char** getArgV();
+ENV_DATA* getEnvData();
+uint64_t getPid();
+bool pidExists(uint64_t pid);
+uint64_t getParentPid();
+const char* getElfPath();
+const char* getWorkingPath();
+
+uint64_t envGetDesktopPid();
+
+```
+
+### Pages (Dont touch)
+```cpp
+void* requestNextPage();
+// NOTE: Do not touch if using the heap!!! (It will break the heap!)
+// Will request a page from the kernel.
+
+void* requestNextPages(int count);
+// NOTE: Do not touch if using the heap!!! (It will break the heap!)
+// Will request x pages from the kernel.
+```
+
+### Serial
+```cpp
+void serialPrint(const char* str);
+void serialPrintLn(const char* str);
+
+void serialPrintChar(char c);
+char serialReadChar();
+bool serialCanReadChar();
+```
+
+### Global (Will soon be removed)
+```cpp
+void globalPrint(const char* str);
+void globalPrintLn(const char* str);
+void globalPrintChar(char chr);
+
+void globalCls();
+```
+
+### Exiting, Yielding and Waiting
+```cpp
+void programExit(int code);
+void programCrash();
+void programWait(int timeMs);
+void programYield();
+int programSetPriority(int priority);
+void programWaitMsg();
+```
+
+
+
+
 
 ## Window Stuff
 
