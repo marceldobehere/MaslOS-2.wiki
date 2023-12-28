@@ -555,6 +555,8 @@ A lot of things use messages and conversations in MaslOS2.
 
 To send and or receive messages, you need some syscalls, which can be found in `<libm/syscallManager.h>`.
 
+NOTE: When you send a packet, it will get copied. This means that you still need to Free your packet after sending it!
+
 ### Message Packet
 
 A message, or rather a message packet looks like this:
@@ -562,14 +564,30 @@ A message, or rather a message packet looks like this:
 struct GenericMessagePacket
 {
     uint64_t Size;
-    uint64_t FromPID;
-    uint64_t ConvoID;
+    // Size of the Data
+
     uint8_t* Data;
+    // The actual data
+
+    uint64_t FromPID;
+    // Who the packet is from
+
+    uint64_t ConvoID;
+    // The conversation id, 0 if there is none
+
     MessagePacketType Type;
+    // The packet type
+
     
     GenericMessagePacket(MessagePacketType type, uint8_t* data, uint64_t size);
+    // Will create a GenericMessagePacket with the given type, data and size
+    // NOTE: the data will be copied, so your original data will need to be freed if it was allocated!
+
     GenericMessagePacket* Copy();
+    // Will create a copy of the packet
+
     void Free();
+    // Will free the data but NOT the instance itself
 };
 ```
 
