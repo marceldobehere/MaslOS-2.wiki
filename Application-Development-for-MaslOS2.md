@@ -96,6 +96,25 @@ Most of the codebase doesn't use new C++ features. This is reflected in the memo
 
 I would not recommend using smartpointers and such here and just managing the memory by yourself.
 
+The main functions for memory stuff can be found in `<libm/heap/heap.h>` and `<libm/memStuff.h>`
+
+### The heap
+
+
+
+### Memory Functions
+NOTE: please take a careful look, as the functions are not standardized!
+```cpp
+void _memcpy(void* src, void* dest, uint64_t size);
+// Copies `size` bytes from `src` to `dest`.
+
+void _memset(void* dest, uint8_t value, uint64_t size);
+// Sets `size` bytes starting at `dest` to a value.
+
+void _memmove(void* src, void* dest, uint64_t size);
+// Moves `size` bytes from `src` to `dest`.
+// Its like `_memcpy`, but its good if `src` and `dest` overlap!
+```
 
 
 
@@ -116,9 +135,12 @@ The methods can be found in `<libm/dialogStuff/dialogStuff.h>` and are in the na
 
 ### OpenFileDialog
 ```cpp
-const char* OpenFileDialog(); // Will launch an OpenFileDialog on the root directory.
+const char* OpenFileDialog(); 
+// Will launch an OpenFileDialog on the root directory.
 
-const char* OpenFileDialog(const char* path); // Will launch an OpenFileDialog on a specific directory. Make sure to end the path with a `/`! (Example `bruh:programs/`)
+const char* OpenFileDialog(const char* path); 
+// Will launch an OpenFileDialog on a specific directory. 
+// Make sure to end the path with a `/`! (Example `bruh:programs/`)
 ```
 
 Calling the dialog functions will make the program wait until the dialog is finished or closed.
