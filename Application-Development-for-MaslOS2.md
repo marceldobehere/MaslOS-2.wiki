@@ -510,7 +510,7 @@ There are a few math functions you can use.
 
 They can be found in `<libm/math.h>`.
 
-Most math functions for like sin, cos, etc. were added by [AptRock327](https://github.com/AptRock327).
+Most math functions like sin, cos, etc. were added by [AptRock327](https://github.com/AptRock327).
 
 ```cpp
 int min(int a, int b);
