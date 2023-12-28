@@ -506,6 +506,35 @@ struct RTC_Info
 ## Mouse
 
 ## Math Stuff
+There are a few math functions you can use.
+
+They can be found in `<libm/math.h>`.
+
+Most math functions for like sin, cos, etc. where contributed by [AptRock327](https://github.com/AptRock327).
+
+```cpp
+int min(int a, int b);
+int max(int a, int b);
+int abs(int a);
+
+double pow(double x, int n);
+
+double sin(double x);
+double cos(double x);
+double tan(double x);
+
+double csc(double x);
+double sec(double x);
+double ctan(double x);
+
+double Asin(double x);
+double Acos(double x);
+double Atan(double x);
+
+double approx_derivative(double (*f)(double), double point, double precision);
+double approx_integral(double (*f)(double), double a, double b, double precision);
+```
+
 
 ## File IO
 
@@ -518,7 +547,8 @@ struct RTC_Info
 ## GUI Stuff
 
 ## Dialogs
-There are several methods to display simple Dialogs planned. (Very WIP rn)
+There are several methods to display simple Dialogs planned. (Very WIP right now)
+
 The methods can be found in `<libm/dialogStuff/dialogStuff.h>` and are in the namespace `Dialog`.
 
 ### OpenFileDialog
