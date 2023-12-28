@@ -199,6 +199,39 @@ MaslOS2 uses `const char*` terminated with a `\0` for strings. The strings are c
 There are quite a few methods to deal with strings, which can be found at `<libm/cstrTools.h>` and `<libm/cstr.h>`.
 
 ### String Methods
+```cpp
+bool StrEquals(const char* a, const char* b);
+bool StrEquals(const char* a, const char* b, int len);
+
+char* StrCopy(const char* og);
+char* StrAppend(const char* a, const char* b, bool freeA);
+char* StrPadLeft(const char* a, char pad, int totalLen, bool freeA);
+char* StrPadRight(const char* a, char pad, int totalLen, bool freeA);
+
+char* StrSubstr(const char* og, int index, int len);
+
+char* StrSubstr(const char* og, int index);
+
+bool StrStartsWith(const char* og, const char* with);
+bool StrEndsWith(const char* og, const char* with);
+
+char* StrCombineAndFree(const char* a, const char* b);
+char* StrCombine(const char* a, const char* b);
+char* StrCombine(const char* a, const char* b, const char* c);
+char* StrCombine(const char* a, const char* b, const char* c, const char* d);
+
+char* StrReplaceStartingStuffWith(const char* og, const char* toReplace, const char* toReplaceWith);
+
+uint64_t StrCountChr(const char* og, char chr);
+
+int32_t StrLen(const char* og);
+
+int32_t StrIndexOf(const char* str, char chr);
+int32_t StrLastIndexOf(const char* str, char chr);
+
+int32_t StrIndexOf(const char* str, char chr, int ignoreCount);
+int32_t StrLastIndexOf(const char* str, char chr, int ignoreCount);
+```
 
 
 ### String To/From Conversion
@@ -239,9 +272,112 @@ const char* ConvertHexToString(uint64_t hex, uint8_t size);
 
 
 ## Stdio
-A
+Stdio works between 2 processes. 
+Internally it uses IPC to send and receive data.
+
+the methods and classes can be found in `<libm/stdio/stdio.h>` and are in the `STDIO` namespace.
+
+There are always two versions for each stdio method. 
+* One for communicating with the parent
+* One for communication with a child
+
+The structure of a StdioInst looks like this:
+```cpp
+struct StdioInst
+{
+    StdioInst(uint64_t pid);
+    // Constructor, not needed from the outside
+
+    void Free();
+    // Will Free the contents.
+
+    uint64_t pid;
+    // The PID (process id) of the other process
+};
+```
+
+
+### Stdio as the child process
+Most applications will use stdio as the child process, since they will be called.
+
+```cpp
+extern StdioInst* parent;
+void initStdio(bool needLoggerWindow);
+
+// Print to parent
+void print(char chr);
+void print(const char* str);
+void println();
+void println(char chr);
+void println(const char* str);
+void printlnf(const char* str, ...);
+void printf(const char* str, ...);
+
+// Read from parent
+int read(); // returns a char or -1 if there is no data
+bool available();
+
+// Send bytes to parent
+void sendBytes(uint8_t* bytes, uint64_t size);
+
+// Read bytes from parent
+uint64_t readBytes(uint8_t* bytes, uint64_t size);
+
+// Read line from parent
+const char* readLine();
+```
+
+### Stdio as the parent process
+If you launch a new process, you can attach stdio to it, so you can communicate with it.
+
+```cpp
+StdioInst* initStdio(uint64_t pid);
+
+// Print to any
+void print(char chr, StdioInst* other);
+void print(const char* str, StdioInst* other);
+void println(StdioInst* other);
+void println(char chr, StdioInst* other);
+void println(const char* str, StdioInst* other);
+void printlnf(StdioInst* other, const char* str, ...);
+void printf(StdioInst* other, const char* str, ...);
+
+// Read from any
+int read(StdioInst* other);
+bool available(StdioInst* other);
+
+// Send bytes to any
+void sendBytes(uint8_t* bytes, uint64_t size, StdioInst* other);
+
+// Read bytes from any
+uint64_t readBytes(uint8_t* bytes, uint64_t size, StdioInst* other);
+
+// Read line from any
+const char* readLine(StdioInst* other);
+```
+
+### Stdio as a client with other processes.
+You can talk with several other "parent" processes as a child.
+
+You will need to use the same methods as above, but the initialization is different.
+```cpp
+StdioInst* initStdioClient(uint64_t pid);
+```
+
 
 ## Random
+There are a few methods for getting random values can be found in `<libm/rnd/rnd.h>`
+
+The methods are in the `RND` namespace.
+
+```cpp    
+double RandomDouble();
+// Will get a random double between 0 and 1.
+
+uint64_t RandomInt();
+// Will get a random 64 bit Integer.
+```
+
 
 ## Time / RTC
 
@@ -446,7 +582,6 @@ template <typename T> class Lockable
 
     void Unlock();
     // Will unlock it.
-
 
     bool IsLocked();
     // Returns if the item is Locked
