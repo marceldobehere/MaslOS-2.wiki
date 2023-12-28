@@ -626,13 +626,30 @@ Most of the time you will not need to worry about them though.
 ### Normal Messages
 ```cpp
 int msgGetCount();
+// Returns the count of unprocessed messages.
+
 GenericMessagePacket* msgGetMessage();
+// Will return the next message packet and remove it from the queue.
+// Will return NULL if there was no packet in the queue.
+
 bool msgSendMessage(GenericMessagePacket* packet, uint64_t targetPid);
+// Will try to send a packet to a process.
+// Will return true if it worked and false if it failed.
+
+void programWaitMsg();
+// Will halt the program until it receives any message.
 ```
 
 An example of how some message sending code:
 ```cpp
+const char* str = "Hello from a test program!";
+int size = StrLen(str) + 1; // so we also send the '\0'.
 
+GenericMessagePacket* packet = new GenericMessagePacket(MessagePacketType::GENERIC_DATA, (uint8_t*)str, size);
+msgSendMessage(packet, pid);
+
+packet->Free();
+_Free(packet);
 ```
 
 
@@ -647,7 +664,27 @@ uint64_t msgRespondConv(GenericMessagePacket* og, GenericMessagePacket* reply);
 
 An example of how a conversation could look like:
 ```cpp
+const char* str = "Hello from a test program!";
+int size = StrLen(str) + 1; // so we also send the '\0'.
 
+uint64_t convoId;
+{
+    // Send a packet and "start" the conversation
+    GenericMessagePacket* packet = new GenericMessagePacket(MessagePacketType::GENERIC_DATA, (uint8_t*)str, size);
+    convoId = msgSendConv(packet, pid);
+    packet->Free();
+}
+
+// Wait for a reply and timeout after 3 seconds.
+GenericMessagePacket* reply = msgWaitConv(convoId, 3000);
+if (reply == NULL)
+    return; // We did not get a reply in time.
+
+// ...
+
+// Free reply after use
+reply->Free();
+_Free(reply);
 ```
 
 
