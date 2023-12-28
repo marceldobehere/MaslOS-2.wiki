@@ -188,7 +188,6 @@ NOTE: Please do not modify those values and only read them!
 ```cpp
 class HeapManager
 {
-    public:
     int64_t _heapCount; 
     // Total count of heap segments. (Also includes freed segments!)
 
@@ -536,6 +535,85 @@ struct RTC_Info
 
 
 ## IPC
+Inter process Communication works through messages in MaslOS2.
+
+You can send a message to any process if you know its PID. 
+You can also see which PID sent you which message.
+
+But keeping track of several conversations can still be very messy.
+
+That's why conversations exist.
+
+Simply explained you can send a message and create a random conversation id.
+
+The other process can then respond with the same conversation id.
+
+You can easily filter out all messages with a given conversation id, which makes life a lot easier!
+
+
+A lot of things use messages and conversations in MaslOS2.
+
+To send and or receive messages, you need some syscalls, which can be found in `<libm/syscallManager.h>`.
+
+### Message Packet
+
+A message, or rather a message packet looks like this:
+```cpp
+struct GenericMessagePacket
+{
+    uint64_t Size;
+    uint64_t FromPID;
+    uint64_t ConvoID;
+    uint8_t* Data;
+    MessagePacketType Type;
+    
+    GenericMessagePacket(MessagePacketType type, uint8_t* data, uint64_t size);
+    GenericMessagePacket* Copy();
+    void Free();
+};
+```
+
+You can also send/get specific packets and convert them to/from generic packets.
+
+Most of the time you will not need to worry about them though.
+
+#### Key Packet
+
+#### Mouse Packets
+
+#### Window Buffer Update Packet
+
+
+#### Window Object Packet
+
+
+### Normal Messages
+```cpp
+int msgGetCount();
+GenericMessagePacket* msgGetMessage();
+bool msgSendMessage(GenericMessagePacket* packet, uint64_t targetPid);
+```
+
+An example of how some message sending code:
+```cpp
+
+```
+
+
+### Conversations
+```
+GenericMessagePacket* msgGetConv(uint64_t convoId);
+GenericMessagePacket* msgWaitConv(uint64_t convoId, uint64_t timeoutMs);
+uint64_t msgSendConv(GenericMessagePacket* packet, uint64_t targetPid, uint64_t convoId);
+uint64_t msgSendConv(GenericMessagePacket* packet, uint64_t targetPid);
+uint64_t msgRespondConv(GenericMessagePacket* og, GenericMessagePacket* reply);
+```
+
+An example of how a conversation could look like:
+```cpp
+
+```
+
 
 ## User Input (Global)
 There are 2 ways to get user input:
@@ -844,7 +922,6 @@ You can include the List Class from `<libm/list/list_all.h>`.
 ```cpp
 template <typename T> class List
 {
-    public:
     List<T>(uint64_t capacity);
     List<T>();
 
@@ -882,7 +959,6 @@ You can include the Queue Class from `<libm/queue/queue_all.h>`.
 ```cpp
 template <typename T> class Queue
 {
-    public:
     Queue<T>(int64_t size);
     Queue<T>();
 
@@ -914,8 +990,6 @@ You can include the SyncedList Class from `<libm/syncedList/syncedList_all.h>`.
 ```cpp
 template <typename T> class SyncedList
 {
-    public:
-
     SyncedList<T>(List<T>* list);
     void Free();
 
@@ -945,7 +1019,6 @@ You can include the Lock Class from `<libm/lock/lock_all.h>`.
 ```cpp
 template <typename T> class Lockable
 {
-    public:
     T obj;
     // The actual object which the Lock references.
 
