@@ -242,40 +242,91 @@ MaslOS2 uses `const char*` terminated with a `\0` for strings. The strings are c
 There are quite a few methods to deal with strings, which can be found at `<libm/cstrTools.h>` and `<libm/cstr.h>`.
 
 ### String Methods
+NOTE: most of the methods returning strings will return a new malloced string, which you will need to **free** after use!
+
 ```cpp
 bool StrEquals(const char* a, const char* b);
+// Checks if two strings are equal in content and lenght.
+
 bool StrEquals(const char* a, const char* b, int len);
+// Checks if the first `len` bytes of two strings are identical.
+
 
 char* StrCopy(const char* og);
-char* StrAppend(const char* a, const char* b, bool freeA);
-char* StrPadLeft(const char* a, char pad, int totalLen, bool freeA);
-char* StrPadRight(const char* a, char pad, int totalLen, bool freeA);
+// Will create a new copy of a string.
 
-char* StrSubstr(const char* og, int index, int len);
+
+char* StrPadLeft(const char* a, char pad, int totalLen, bool freeA);
+// Will pad a string with a char on the left side. 
+// if `freeA` is true, it will free the first string, which can be useful for chaining
+
+char* StrPadRight(const char* a, char pad, int totalLen, bool freeA);
+// Will pad a string with a char on the right side. 
+// if `freeA` is true, it will free the first string, which can be useful for chaining
+
 
 char* StrSubstr(const char* og, int index);
+// Will get the substring of a string, starting at an index.
+
+char* StrSubstr(const char* og, int index, int len);
+// Will get the substring of a string with a given lenght, starting at an index.
+
 
 bool StrStartsWith(const char* og, const char* with);
+// Checks if a string starts with another string.
+
 bool StrEndsWith(const char* og, const char* with);
+// Checks if a string ends with another string.
+
 
 char* StrCombineAndFree(const char* a, const char* b);
+// Returns a string that is a and b combined.
+// Will free a, which is useful for chaining.
+
 char* StrCombine(const char* a, const char* b);
+// Returns a string that is a and b combined.
+
 char* StrCombine(const char* a, const char* b, const char* c);
+// Returns a string that is a, b and c combined.
+
 char* StrCombine(const char* a, const char* b, const char* c, const char* d);
+// Returns a string that is a, b, c and d combined.
+
 
 char* StrReplaceStartingStuffWith(const char* og, const char* toReplace, const char* toReplaceWith);
+// Replaces the starting part of a string with another if possible.
+// StrReplaceStartingStuffWith("ThisIsATest", "ThisIs", "IAm") -> "IAmATest"
+
 
 uint64_t StrCountChr(const char* og, char chr);
+// Counts the amount of times a character appears in a string.
 
 int32_t StrLen(const char* og);
+// Gets the lenght of a string.
+
 
 int32_t StrIndexOf(const char* str, char chr);
+// Gets the first index of a char in a string.
+// Returns -1 if the character does not appear.
+
 int32_t StrLastIndexOf(const char* str, char chr);
+// Gets the last index of a char in a string.
+// Returns -1 if the character does not appear.
 
 int32_t StrIndexOf(const char* str, char chr, int ignoreCount);
-int32_t StrLastIndexOf(const char* str, char chr, int ignoreCount);
-```
+// Gets the first xth index of a char in a string.
+// Returns -1 if the character does not appear.
+// StrIndexOf("123123", '2', 0) -> 1
+// StrIndexOf("123123", '2', 1) -> 4
+// StrIndexOf("123123", '2', 2) -> -1
 
+int32_t StrLastIndexOf(const char* str, char chr, int ignoreCount);
+// Gets the last xth index of a char in a string.
+// Returns -1 if the character does not appear.
+// StrLastIndexOf("123123", '2', 0) -> 4
+// StrLastIndexOf("123123", '2', 1) -> 1
+// StrLastIndexOf("123123", '2', 2) -> -1
+```
 
 ### String To/From Conversion
 ```cpp
