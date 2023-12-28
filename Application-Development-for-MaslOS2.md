@@ -94,6 +94,47 @@ I would not recommend using smartpointers and such here and just managing the me
 
 The main functions for memory stuff can be found in `<libm/heap/heap.h>` and `<libm/memStuff.h>`
 
+### Important
+
+#### new and delete keyword
+You can use the `new` keyword!
+
+But you cannot use the `delete` keyword.
+```cpp
+int[] vals = new int[4];
+
+// ...
+
+_Free(vals);
+```
+
+#### Memory Management with libm classes.
+Most of the classes in libm have a Free or a Destroy Function.
+* Free
+  * Will free all data associated with a class. 
+  * (If a class has a pointer to somewhere else for example)
+  * Calling Free will **not** free the instance itself!!!
+
+* Destroy (mostly used in the GUI Framework)
+  * Will free all data associated with a class **and** the instance itself!
+
+An Example for Free:
+```cpp
+// Alloc
+List<int>* values = new List<int>();
+
+// Doing stuff
+values->Add(1);
+values->Add(2);
+values->Add(3);
+// ...
+
+// Freeing
+values->Free();
+_Free(values);
+```
+
+
 ### The Heap
 ```cpp
 void* _Malloc(int64_t size);
