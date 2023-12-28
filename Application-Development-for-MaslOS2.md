@@ -98,7 +98,54 @@ I would not recommend using smartpointers and such here and just managing the me
 
 The main functions for memory stuff can be found in `<libm/heap/heap.h>` and `<libm/memStuff.h>`
 
-### The heap
+### The Heap
+```cpp
+void* _Malloc(int64_t size);
+// Will malloc `size` bytes and return a pointer to it.
+
+void* _Malloc(int64_t size, const char* text);
+// Will malloc `size` bytes and return a pointer to it. 
+// It will add a text connected to the malloc. (This is only for debug stuff)
+
+void _Free(void* addr);
+// This will free the data at the provided location
+
+void* _Realloc(void* addr, int64_t size);
+// This will reallocate memory with a new size.
+// All data from the malloc will be transferred over.
+```
+All the functions are actually macros. You should use them like normal functions though.
+The reason being debug stuff connected to debugging memory leaks.
+
+
+#### Global Heap Manager
+Every application has its own Heap Manager and therefore all mallocs are actually going through that.
+
+This allows viewing the amount of active mallocs and malloced bytes. 
+NOTE: Please do not modify those values and only read them!
+```cpp
+class HeapManager
+{
+    public:
+    int64_t _heapCount; 
+    // Total count of heap segments. (Also includes freed segments!)
+
+    int64_t _usedHeapCount;
+    // Count of heap segments which are currently in use. (Holding an active malloc)
+
+    int64_t _usedHeapAmount;
+    // Amount of Bytes that are currently allocated. (Not including all header bytes)
+
+    int64_t _activeMemFlagVal; 
+    // Used to identify current mallocs. This is can be used to analyze memory leaks easier.
+    // Do not worry about it for now.
+}
+```
+
+The Global Heap Manager can be used for finding memory leaks by looking at those values.
+
+All Mallocs can be analyzed in greater detail, but I will explain that at a later date.
+
 
 
 
