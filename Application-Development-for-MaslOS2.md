@@ -4,6 +4,10 @@ Here are the most important things to start developing a program for MaslOS2.
 MaslOS2 is written in mostly C++. 
 Most programs are therefore also in C++.
 
+All programs and modules for it will be added into the ramdisk which is called `bruh`.
+
+So most paths will look like `bruh:programs/test/test.elf`.
+
 The code for programs and modules is located in the `programs` and `modules` folders respectively.
 
 Programs are normal userspace programs and modules run in kernel-space. Modules are meant for drivers and important things.
@@ -100,6 +104,26 @@ You can see the amount of arguments in the argc variable.
 ## GUI Stuff
 
 ## Dialogs
+There are several methods to display simple Dialogs planned. (Very WIP rn)
+The methods can be found in `<libm/dialogStuff/dialogStuff.h>` and are in the namespace `Dialog`.
+
+### OpenFileDialog
+```cpp
+const char* OpenFileDialog(); // Will launch an OpenFileDialog on the root directory
+const char* OpenFileDialog(const char* path); // Will launch an OpenFileDialog on a specific directory. Make sure to end the path with a `/`! (Example `bruh:programs/`)
+```
+
+Calling the dialog functions will make the program wait until the dialog is finished or closed.
+If a file was selected successfully, it will return a string with the complete filepath.
+If the Dialog was closed or cancelled, it will return NULL.
+
+### SaveFileDialog
+not implemented yet
+
+### BasicInfoDialog
+not implemented yet
+
+
 
 ## Having assets in your program
 If you want to include assets in your program its quite easy.
