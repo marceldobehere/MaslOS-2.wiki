@@ -106,7 +106,10 @@ If you want to include assets in your program its quite easy.
 
 You only need to add an `assets` folder in the root of your program folder.
 
-All assets will be packaged along with your finished executable. They will also be in the `asset` directory.
+All assets will be packaged along with your finished executable. They will also be in the `assets` directory.
+
+
+NOTE: Even if you don't have an assets folder in your source code, there will still be an empty one on the ramdisk.
 
 
 ## Other imporant things
