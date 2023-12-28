@@ -507,6 +507,11 @@ uint64_t randomUint64();
 
 ### Time since boot
 
+You can get the time since boot in milliseconds roughly using a syscall: 
+```cpp
+uint64_t envGetTimeMs();
+```
+
 
 ### RTC
 
