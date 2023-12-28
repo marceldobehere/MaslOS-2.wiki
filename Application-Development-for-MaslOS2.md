@@ -33,20 +33,36 @@ You cannot use the stdlib, but there is a custom stdlib I have made. It is calle
 
 To include things you need, just add an include to the needed file.
 
-An Example would be
+
+An Example would be:
 ```cpp
-#include <libm/stdio/stdio.h>
+#include <libm/stdio/stdio.h> // include needed things for stdio
+
+using namespace STDIO; // So we dont need to prepend everything with `STDIO::`
 
 int main(int argc, char** argv)
 {
-   STDIO::initStdio(false); // This will initialise the stdio, the `false` will be explained in the Stdio section.
-   STDIO::println("Hello, world!"); // will print "Hello, world" to stdio.
+   initStdio(false); // This will initialise the stdio. (Dont mind the `false`)
+   println("Hello, world!"); // will print "Hello, world" to stdio.
    return 0;
 }
 ```
 This also serves as the hello world program!
 
 
+NOTE: you will need to launch this program in the shell to see any output! This will be explained in the [stdio](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#stdio) section.
+
+
+### Running a program in the shell
+* Open the shell with F12
+* navigate to the programs with `cd programs`.
+* navigate to your program folder with `cd [YOUR PROGRAM NAME HERE]`.
+* run your program with `run [YOUR PROGRAM NAME HERE].elf`.
+
+
+### Having assets in your program
+
+### Command Line Arguments
 
 ## Stdio
 
