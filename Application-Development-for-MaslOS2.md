@@ -11,7 +11,15 @@ Most applications should be programs! (Also the modules are not very fleshed out
 
 
 ## Creating your first program
-
+* Firstly, create a folder in the `programs` folder.
+  * NOTE: The folder name will also be the application name.
+* Create or copy over the `GNUmakefile` from any other program essentially. 
+  * It should only consist of one line, it being `include ../program.mk`.
+  * You can change it of course, but for most programs it should be fine.
+* Create a `main.cpp` file. (Can also be a .c file if you want)
+* Add your main function `int main(int argc, char** argv) {}`
+* Enter your shell and run the `./CRUN.sh` (or `./CRUN_KVM.sh` if you have kvm enabled, which is much faster)
+* Hopefully the OS should compile just fine and you should be able to find your application in the `programs` folder in the explorer.  
 
 
 ## Stdio
