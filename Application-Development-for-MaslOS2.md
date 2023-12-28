@@ -17,7 +17,7 @@ Most applications should be programs! (Also the modules are not very fleshed out
   * It should only consist of one line, it being `include ../program.mk`.
   * You can change it of course, but for most programs it should be fine.
 * Create a `main.cpp` file. (Can also be a .c file if you want)
-* Add your main function `int main(int argc, char** argv) {}`
+* Add your main function `int main(int argc, char** argv) { return 0; }`
 * Enter your shell and run the `./CRUN.sh` file. (Or `./CRUN_KVM.sh` if you have kvm enabled, which is much faster)
 * Hopefully the OS should compile just fine and you should be able to find your application in the `programs` folder in the explorer, which you can launch with F10.
 
@@ -27,6 +27,24 @@ To compile the os you can use `./CRUN.sh` or `./CRUN_KVM.sh`.
 This should be used when you compile it initially and if you have any major changes. 
 
 Otherwise you can just use `./RUN.sh` or `./CUN_KVM.sh` respectively. They don't recompile the entire OS every time, which makes it much faster!
+
+
+You cannot use the stdlib, but there is a custom stdlib I have made. It is called `libm.`.
+
+To include things you need, just add an include to the needed file.
+
+An Example would be
+```cpp
+#include <libm/stdio/stdio.h>
+
+int main(int argc, char** argv)
+{
+   STDIO::initStdio(false); // This will initialise the stdio, the `false` will be explained in the Stdio section.
+   STDIO::println("Hello, world!"); // will print "Hello, world" to stdio.
+   return 0;
+}
+```
+This also serves as the hello world program!
 
 
 
