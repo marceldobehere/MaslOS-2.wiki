@@ -574,7 +574,7 @@ struct GenericMessagePacket
 ```
 
 The MessagePacketType enum looks like this:
-```
+```cpp
 enum MessagePacketType : uint8_t
 {
     NONE,
