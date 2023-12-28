@@ -654,12 +654,26 @@ _Free(packet);
 
 
 ### Conversations
-```
+```cpp
 GenericMessagePacket* msgGetConv(uint64_t convoId);
-GenericMessagePacket* msgWaitConv(uint64_t convoId, uint64_t timeoutMs);
-uint64_t msgSendConv(GenericMessagePacket* packet, uint64_t targetPid, uint64_t convoId);
+// Will try to get a message with the given conversation id. 
+// Will return NULL if there isn't any yet.
+
+
 uint64_t msgSendConv(GenericMessagePacket* packet, uint64_t targetPid);
+// Will start a conversation with this packet and return the new conversation id.
+
+uint64_t msgSendConv(GenericMessagePacket* packet, uint64_t targetPid, uint64_t convoId);
+// Will send a packet to a process with a specific covnresation
+
 uint64_t msgRespondConv(GenericMessagePacket* og, GenericMessagePacket* reply);
+// Will reply to a packet with another packet.
+// This is the same as the method above, just that it extracts the target pid and conversation id from the packet.
+// NOTE: this will not free the original or the reply packet!
+
+
+GenericMessagePacket* msgWaitConv(uint64_t convoId, uint64_t timeoutMs);
+// Will halt the program and wait for a reply to the conversation or time out after `timeoutMs` milliseconds.
 ```
 
 An example of how a conversation could look like:
