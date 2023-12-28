@@ -287,20 +287,132 @@ You would need to add a reference to your datatype in the include headers for th
 They will work with most basic types though! (`int`, `float`, `double`, `void`, `long`, `void*`, `const char*`, etc.)
 
 #### List
+A List is a simple collection that holds items.
 
+
+You can include the List Class from `<libm/list/list_all.h>`.
+```cpp
+template <typename T> class List
+{
+    public:
+    List<T>(uint64_t capacity);
+    List<T>();
+
+    void Free();
+
+    List<T> Clone(); 
+
+    uint64_t GetCount();
+    uint64_t GetCapacity();
+
+    int64_t GetIndexOf(T item);
+    bool Contains(T item);
+
+    void Add(T item);
+    void AddIfUnique(T item);
+    void InsertAt(T item, int64_t index);
+
+    void Clear();
+    void RemoveAt(int64_t index);
+    void RemoveLast();
+    void RemoveFirst();
+    void RemoveFirst(int count);
+
+    T ElementAt(int64_t index);
+    T LastElement();
+
+    void Set(int64_t index, T item);
+    T& operator[](int64_t index);
+};
+```
 
 #### Queue
 
+You can include the Queue Class from `<libm/queue/queue_all.h>`.
+```cpp
+template <typename T> class Queue
+{
+    public:
+    Queue<T>(int64_t size);
+    Queue<T>();
+
+    void Free();
+
+    int64_t GetCount();
+
+    void Enqueue(T item);
+
+    T Dequeue();
+    void Clear();
+    
+    // Special Stuff
+    T* First(bool (*condFunction)(T));
+    void Remove(T* item);
+};
+```
+
+
 #### SyncedList
+The synced List is a List that is synced up with another list.
+
+The special thing is that the orders of the contents do not matter, only the contents themselves do.
+
+For now this is only needed inside the Desktop.
+
+
+You can include the SyncedList Class from `<libm/syncedList/syncedList_all.h>`.
+```cpp
+template <typename T> class SyncedList
+{
+    public:
+
+    SyncedList<T>(List<T>* list);
+    void Free();
+
+    uint64_t GetCount();
+    uint64_t GetCapacity();
+    int64_t GetIndexOf(T item);
+
+    void Sync();
+    void Move(int64_t from, int64_t to);
+    void Move(T item, int64_t to);
+    T& operator[](uint64_t index);
+    T ElementAt(uint64_t index);
+};
+```
+
 
 ### Others
 There are also other special classes.
 
 #### Lock
+Locks are used to lock variables, that could be used by several threads at once.
+
+For now this is only needed inside the actual kernel.
+
+You can include the Lock Class from `<libm/lock/lock_all.h>`.
+
+```cpp
+template <typename T> class Lockable
+{
+    public:
+    T obj;
+    // The actual object which the Lock references.
+
+    Lockable<T>(T obj);
+    // Create a Lock referencing this object.
+
+    void Lock();
+    // Will lock it. (Will panic if already locked)
+
+    void Unlock();
+    // Will unlock it.
 
 
-
-#### 
+    bool IsLocked();
+    // Returns if the item is Locked
+};
+```
 
 ## Sound
 There is no Sound-API for MaslOS2 yet.
