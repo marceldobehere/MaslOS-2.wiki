@@ -140,7 +140,7 @@ const char* OpenFileDialog();
 
 const char* OpenFileDialog(const char* path); 
 // Will launch an OpenFileDialog on a specific directory. 
-// Make sure to end the path with a `/`! (Example `bruh:programs/`)
+// Make sure to end the path with a "/"! (Example "bruh:programs/")
 ```
 
 Calling the dialog functions will make the program wait until the dialog is finished or closed.
