@@ -139,6 +139,8 @@ _Free(vals);
 #### Global Heap Manager
 Every application has its own Heap Manager and therefore all mallocs are actually going through that.
 
+The HeapManager is located in the `Heap` namespace!
+
 This allows viewing the amount of active mallocs and malloced bytes. 
 
 NOTE: Please do not modify those values and only read them!
@@ -158,13 +160,22 @@ class HeapManager
     int64_t _activeMemFlagVal; 
     // Used to identify current mallocs. This is can be used to analyze memory leaks easier.
     // Do not worry about it for now.
+
+    // ...
 }
+
+extern HeapManager* GlobalHeapManager;
 ```
 
 The Global Heap Manager can be used for finding memory leaks by looking at those values.
 
 All Mallocs can be analyzed in greater detail, but I will explain that at a later date.
 
+
+Example to access data regarding memory:
+```cpp
+int mallocCount = Heap::GlobalHeapManager->_usedHeapCount;
+```
 
 
 
