@@ -424,17 +424,13 @@ uint64_t RandomInt();
 
 ## IPC
 
-## Files
+## Keyboard
 
-### File IO
+## Mouse
 
-### Special Files and Types
+## Math Stuff
 
-#### Default File
-
-#### "Zip" File (.mbzf)
-
-#### Image File (.mbif)
+## File IO
 
 ## Syscalls
 
@@ -492,6 +488,13 @@ NOTE: Even if you don't have an assets folder in your source code, there will st
 
 ## Libm (the MaslOS2 Stdlib)
 
+### File Classes
+
+#### Default File
+
+#### "Zip" File (.mbzf)
+
+#### Image File (.mbif)
 
 ### Collections
 There are several collection classes.
@@ -598,7 +601,7 @@ template <typename T> class SyncedList
 ```
 
 
-### Others
+### Other Classes
 There are also other special classes.
 
 #### Lock
