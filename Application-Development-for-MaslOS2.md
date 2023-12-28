@@ -816,7 +816,6 @@ NOTE: Even if you don't have an assets folder in your source code, there will st
 
 ## Other imporant things
 
-## Environment
 
 ## Libm (the MaslOS2 Stdlib)
 
