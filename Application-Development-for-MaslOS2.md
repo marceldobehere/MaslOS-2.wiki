@@ -118,6 +118,24 @@ All the functions are actually macros. You should use them like normal functions
 The reason being debug stuff connected to debugging memory leaks.
 
 
+An example for memory allocation is:
+```cpp
+int* vals = (int*)_Malloc(sizeof(int) * 4);
+
+vals[0] = 10;
+vals[1] = 99;
+vals[3] = -1;
+vals[2] = 5;
+
+int sum = 0;
+for (int i = 0; i < 4; i++)
+   sum += vals[i];
+
+// yay
+
+_Free(vals);
+```
+
 #### Global Heap Manager
 Every application has its own Heap Manager and therefore all mallocs are actually going through that.
 
