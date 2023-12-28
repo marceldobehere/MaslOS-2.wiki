@@ -21,20 +21,27 @@ Most applications should be programs! (Also the modules are not very fleshed out
 * Enter your shell and run the `./CRUN.sh` file. (Or `./CRUN_KVM.sh` if you have kvm enabled, which is much faster)
 * Hopefully the OS should compile just fine and you should be able to find your application in the `programs` folder in the explorer, which you can launch with F10.
 
+
 ## Other basics
+
+
+### Compiling and Running
+
 To compile the os you can use `./CRUN.sh` or `./CRUN_KVM.sh`.
 
 This should be used when you compile it initially and if you have any major changes. 
 
 Otherwise you can just use `./RUN.sh` or `./CUN_KVM.sh` respectively. They don't recompile the entire OS every time, which makes it much faster!
 
+### Stdlib and includes
 
-You cannot use the stdlib, but there is a custom stdlib I have made. It is called `libm.`.
+You cannot use most of the c/c++ stdlib, but there is a custom stdlib I have made. It is called `libm.`. (Feel free to use `<stdint.h>` and `<stddef.h>` though)
 
-To include things you need, just add an include to the needed file.
+To include things you need, just add an include to the needed file. For libm you can use `#include <libm/...>`.
 
 
-An Example would be:
+### Hello, world!
+Here is the code for a simple hello world program:
 ```cpp
 #include <libm/stdio/stdio.h> // include needed things for stdio
 
@@ -47,8 +54,6 @@ int main(int argc, char** argv)
    return 0;
 }
 ```
-This also serves as the hello world program!
-
 
 NOTE: you will need to launch this program in the shell to see any output! This will be explained in the [stdio](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#stdio) section.
 
@@ -59,10 +64,7 @@ NOTE: you will need to launch this program in the shell to see any output! This 
 * navigate to your program folder with `cd [YOUR PROGRAM NAME HERE]`.
 * run your program with `run [YOUR PROGRAM NAME HERE].elf`.
 
-
-### Having assets in your program
-
-### Command Line Arguments
+## Command Line Arguments
 
 ## Stdio
 
@@ -80,9 +82,17 @@ NOTE: you will need to launch this program in the shell to see any output! This 
 
 ## Dialogs
 
+## Having assets in your program
+If you want to include assets in your program its quite easy.
+
+You only need to add an `assets` folder in the root of your program folder.
+
+All assets will be packaged along with your finished executable. They will also be in the `asset` directory.
+
+
 ## Other imporant things
 
-## Libm (the std lib)
+## Libm (the MaslOS2 Stdlib)
 
 ## Sound
 There is no Sound-API for MaslOS2 yet.
