@@ -92,6 +92,13 @@ You can see the amount of arguments in the argc variable.
 ## Dealing with strings
 
 ## Memory Management
+Most of the codebase doesn't use new C++ features. This is reflected in the memory management.
+
+I would not recommend using smartpointers and such here and just managing the memory by yourself.
+
+
+
+
 
 ## IPC
 
@@ -109,20 +116,26 @@ The methods can be found in `<libm/dialogStuff/dialogStuff.h>` and are in the na
 
 ### OpenFileDialog
 ```cpp
-const char* OpenFileDialog(); // Will launch an OpenFileDialog on the root directory
+const char* OpenFileDialog(); // Will launch an OpenFileDialog on the root directory.
+
 const char* OpenFileDialog(const char* path); // Will launch an OpenFileDialog on a specific directory. Make sure to end the path with a `/`! (Example `bruh:programs/`)
 ```
 
 Calling the dialog functions will make the program wait until the dialog is finished or closed.
-If a file was selected successfully, it will return a string with the complete filepath.
+If a file was selected successfully, it will return a string with the complete filepath. (Which you will need to free after use)
 If the Dialog was closed or cancelled, it will return NULL.
 
 ### SaveFileDialog
-not implemented yet
+not implemented yet.
 
 ### BasicInfoDialog
-not implemented yet
+not implemented yet.
 
+## Basic YesNoDialog
+not implemented yet.
+
+### BasicTextDialog
+not implemented yet.
 
 
 ## Having assets in your program
