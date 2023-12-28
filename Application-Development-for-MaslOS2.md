@@ -196,7 +196,46 @@ void _memmove(void* src, void* dest, uint64_t size);
 ## Dealing with strings
 MaslOS2 uses `const char*` terminated with a `\0` for strings. The strings are currently ASCII and **NOT** Unicode.
 
+There are quite a few methods to deal with strings, which can be found at `<libm/cstrTools.h>` and `<libm/cstr.h>`.
 
+### String Methods
+
+
+### String To/From Conversion
+```cpp
+const char* to_string(type value); 
+// Supports uint64_t, int64_t, int, double, bool and char.
+// will convert a type to a string.
+// NOTE: This will not create a new string, so you will need to StrCopy it.
+
+const char* to_string(double value, uint8_t places);
+// Like the other to_string, but for double values.
+// You can define the amount of places.
+
+
+int64_t to_int(const char* string);
+// Converts a string to an integer.
+
+
+uint32_t ConvertStringToHex(const char* data);
+// This will convert a HEX-String to a 32-bit integer
+// NOTE: The strings should not start with `0x`
+
+uint64_t ConvertStringToLongHex(const char* data);
+// This will convert a HEX-String to a 64-bit integer
+// NOTE: The strings should not start with `0x`
+
+
+const char* ConvertHexToString(uint64_t hex);
+// Supports uint8_t, uint16_t, uint32_t and uint64_t.
+// Will convert a type to a HEX-String.
+// NOTE: This will not create a new string, so you will need to StrCopy it.
+
+const char* ConvertHexToString(uint64_t hex, uint8_t size);
+// Will convert a 64 bit value to a HEX-String.
+// The size specifies how many characters you want the string to have. (One character represents 4 bits)
+// NOTE: This will not create a new string, so you will need to StrCopy it.
+```
 
 
 ## Stdio
