@@ -364,6 +364,30 @@ const char* ConvertHexToString(uint64_t hex, uint8_t size);
 // NOTE: This will not create a new string, so you will need to StrCopy it.
 ```
 
+## Processes
+Processes in MaslOS2 have a PID.
+
+You can start/close processes/files from within a program using some syscalls.
+
+The syscalls can be found in `<libm/syscallManager.h>`.
+
+```cpp
+bool closeProcess(uint64_t pid);
+// Will close a process with a given PID.
+
+uint64_t startProcess(const char* path, int argc, const char** argv, const char* workingDirectory);
+// Will try to start a process and return its PID or 0 if it failed.
+// It requires an absolute path to an ELF file.
+// You can pass it any command line arguments.
+//  -> If there are no arguments, you can pass in 0 for argc and NULL for argv.
+//  -> NOTE: The argv will not be freed!
+// You can pass it a working directory. (If not, you can just pass "", but NOT NULL).
+
+uint64_t startFile(const char* path, const char* workingDirectory);
+// Will try to open the provided file with an appropriate program and return its PID or 0 if it failed.
+// You can pass it a working directory. (If not, you can just pass "", but NOT NULL).
+```
+
 
 ## Stdio
 Stdio works between 2 processes. 
