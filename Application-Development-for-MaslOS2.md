@@ -1,5 +1,7 @@
 Here are the most important things to start developing a program for MaslOS2.
 
+Please read all of the things you need carefully, as MaslOS2 is not POSIX compliant and differs in a few ways to most other APIs and OS's.
+
 ## Basics
 MaslOS2 is written in mostly C++. 
 Most programs are therefore also in C++.
@@ -464,7 +466,7 @@ not implemented yet.
 ### BasicInfoDialog
 not implemented yet.
 
-## Basic YesNoDialog
+### Basic YesNoDialog
 not implemented yet.
 
 ### BasicTextDialog
