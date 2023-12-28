@@ -659,16 +659,38 @@ Here are the remaining ones:
 ### Environment
 ```cpp
 int getArgC();
+// Returns argc.
+
 char** getArgV();
+// Creates a new array with the arguments.
+// Should be freed after use!
+
 ENV_DATA* getEnvData();
-uint64_t getPid();
-bool pidExists(uint64_t pid);
-uint64_t getParentPid();
+// Will return an instance of ENV_DATE or NULL.
+// This has global stuff and will have pointers to internal kernel functions.
+// Should only be needed for kernel modules.
+
 const char* getElfPath();
+// Will return a new string with the path of the elf.
+// Should be freed after use!
+
 const char* getWorkingPath();
+// Will return a new string with the working path of the process. 
+// The working path can be set by the caller process.
+// Should be freed after use!
+
+
+uint64_t getPid();
+// Returns the PID (process id) of this process.
+
+uint64_t getParentPid();
+// Returns the PID of the parent process or 0 if there is none.
 
 uint64_t envGetDesktopPid();
+// Returns the PID of the desktop, this is only needed internally for the GUI-Framework and wmStuff
 
+bool pidExists(uint64_t pid);
+// Returns if there is a process with a given PID.
 ```
 
 ### Pages (Dont touch)
@@ -685,34 +707,62 @@ void* requestNextPages(int count);
 ### Serial
 ```cpp
 void serialPrint(const char* str);
+// Will print a string to the serial port.
+
 void serialPrintLn(const char* str);
+// Will print a string along with \r\n to the serial port.
 
 void serialPrintChar(char c);
-char serialReadChar();
+// Will print a single char to the serial port.
+
 bool serialCanReadChar();
+// Returns if there is a char avaiable to read.
+
+char serialReadChar();
+// Returns a char read from the serial port or 0 if there is none.
 ```
 
 ### Global (Will soon be removed)
 ```cpp
 void globalPrint(const char* str);
+// Will draw a string on the display.
+
 void globalPrintLn(const char* str);
+// Will draw a string along with a new line on the display.
+
 void globalPrintChar(char chr);
+// Will draw a singular character on the display.
 
 void globalCls();
+// Will clear the display.
 ```
 
 ### Exiting, Yielding and Waiting
 ```cpp
 void programExit(int code);
+// Will exit the program with a specified code.
+
 void programCrash();
-void programWait(int timeMs);
+// Will crash the program.
+
 void programYield();
-int programSetPriority(int priority);
+// Will yield the program. 
+// Essentially just give up its processing time for other programs.
+// Will resume after a few milliseconds normally.
+
+void programWait(int timeMs);
+// Will wait atleast `timeMs` milliseconds.
+
 void programWaitMsg();
+// Will wait until it gets a message (related to IPC and Stdio)
+
+int programSetPriority(int priority);
+// Will try to set the priority of the process and return the actual priority it now has.
+// The lower the priority, the more often it will be called. (Excluding Priority 0, which means no priority)
+// The lowest priority for user programs is 5.
+// NOTE: kernel modules can set the priority to 1.
+//       -> It is NOT recommended to do that, as that will essentially make only that process run if possible!!!
 ```
-
-
-
 
 
 ## Window Stuff
