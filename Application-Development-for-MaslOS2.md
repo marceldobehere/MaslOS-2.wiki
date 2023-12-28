@@ -609,20 +609,6 @@ enum MessagePacketType : uint8_t
 };
 ```
 
-You can also send/get specific packets and convert them to/from generic packets.
-
-Most of the time you will not need to worry about them though.
-
-#### Key Packet
-
-#### Mouse Packets
-
-#### Window Buffer Update Packet
-
-
-#### Window Object Packet
-
-
 ### Normal Messages
 ```cpp
 int msgGetCount();
@@ -700,6 +686,114 @@ if (reply == NULL)
 reply->Free();
 _Free(reply);
 ```
+
+### Specific Message Packets
+
+You can also send/get specific packets and convert them to/from generic packets.
+
+Most of the time you will not need to worry about them though.
+
+#### Key Packet
+Primarily internally used by the desktop to communicate with the GUI-Framework that a key has been clicked in the window.
+
+If you are not using the GUI-Framework, you will get the packet and should handle it.
+
+Packet can be found in `<libm/msgPackets/keyPacket/keyPacket.h>`.
+```cpp
+class KeyMessagePacket
+{
+    KeyMessagePacketType Type;
+    int Scancode;
+    char KeyChar;
+
+    KeyMessagePacket(KeyMessagePacketType type, int scancode, char keyChar);
+};
+```
+
+```cpp
+enum KeyMessagePacketType : uint8_t
+{
+    KEY_PRESSED,
+    KEY_RELEASE
+};
+```
+
+
+#### Mouse Packets
+Primarily internally used by the desktop to communicate with the GUI-Framework that a mouse action has happened in the window.
+
+If you are not using the GUI-Framework, you will get the packet and should handle it.
+
+Packet can be found in `<libm/msgPackets/mousePacket/mousePacket.h>`.
+```cpp
+struct MouseMessagePacket
+{
+    int MouseX, MouseY;
+    MouseMessagePacketType Type;
+    bool Left, Right, Middle;
+    bool PrevLeft, PrevRight, PrevMiddle;
+
+    MouseMessagePacket(int mouseX, int mouseY);
+};
+```
+
+```cpp
+enum MouseMessagePacketType : uint8_t
+{
+    MOUSE_MOVE,
+    MOUSE_CLICK,
+};
+```
+
+
+#### Window Buffer Update Packet
+Primarily interally used by the GUI-Framework to tell the desktop, that the window buffer has changed.
+
+If you are not using the GUI-Framework you will either need to send this packet manually, 
+or indirectly by for example using the `SendWindowFrameBufferUpdate()` function.
+
+Packet can be found in `<libm/msgPackets/windowBufferUpdatePacket/windowBufferUpdatePacket.h>`.
+```cpp
+class WindowBufferUpdatePacket
+{
+    int X;
+    int Y;
+    int Width;
+    int Height;
+    uint64_t WindowId;
+    uint32_t* Buffer;
+
+    WindowBufferUpdatePacket(int x, int y, int width, int height, uint64_t windowId, uint32_t* buffer);
+    WindowBufferUpdatePacket(GenericMessagePacket* genericMessagePacket);
+
+    GenericMessagePacket* ToGenericMessagePacket();
+
+    void Free();
+};
+```
+
+#### Window Object Packet
+
+Primarily interally used by the GUI-Framework and desktop to synchronise the Window object.
+
+You will send the packets indirectly often, by calling functions such as `setWindow()`.
+
+Packet can be found in `<libm/msgPackets/windowObjPacket/windowObjPacket.h>`.
+```cpp
+class WindowObjectPacket
+{
+    Window* PartialWindow;
+    bool Set; // true -> set, false -> get
+
+    WindowObjectPacket(Window* window, bool set);
+    WindowObjectPacket(GenericMessagePacket* genericMessagePacket);
+    GenericMessagePacket* ToGenericMessagePacket();
+
+    void Free();
+};
+
+```
+
 
 
 ## User Input (Global)
