@@ -203,7 +203,7 @@ class HeapManager
     // Do not worry about it for now.
 
     // ...
-}
+};
 
 extern HeapManager* GlobalHeapManager;
 ```
@@ -501,9 +501,49 @@ struct RTC_Info
 
 ## IPC
 
-## Keyboard
+## User Input (Global)
+There are 2 ways to get user input:
+* By globally polling the data
+* By handling events caused by the GUI system.
 
-## Mouse
+This section focuses on globally getting the data.
+
+To get the data, you will need to use syscalls.
+
+The syscalls are located in `<libm/syscallManager.h>`.
+
+
+### Keyboard
+There is a syscall to check if a scancode was pressed.
+
+```cpp
+bool envGetKeyState(int scancode);
+```
+Most scancodes can be found [here](https://wiki.osdev.org/PS/2_Keyboard#Scan_Code_Set_1).
+
+NOTE: MaslOS2 has a few special scancodes as well. (Like GeneralShift, RightAlt, GeneralControl, etc.) (General means either left or right)
+
+The defines for these can be found in `<libm/keyboard.h>`
+
+
+### Mouse
+You can get the global Mouse State using this function:
+
+```cpp
+MouseState* envGetMouseState();
+```
+It will either return a new instance of `MouseState` or NULL.
+You will need to free the instance after use!
+
+The Mouse State looks like this:
+```cpp
+struct MouseState
+{
+    int MouseX, MouseY;
+    bool Left, Right, Middle;
+};
+```
+
 
 ## Math Stuff
 There are a few math functions you can use.
