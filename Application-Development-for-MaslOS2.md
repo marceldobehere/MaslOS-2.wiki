@@ -87,10 +87,6 @@ In your main function, any passed command line arguments will be in the argv var
 You can see the amount of arguments in the argc variable.
 
 
-## Stdio
-
-## Dealing with strings
-
 ## Memory Management
 Most of the codebase doesn't use new C++ features. This is reflected in the memory management.
 
@@ -138,6 +134,8 @@ _Free(vals);
 
 #### Global Heap Manager
 Every application has its own Heap Manager and therefore all mallocs are actually going through that.
+
+Under normal circumstances, you do not need to touch this!
 
 The HeapManager is located in the `Heap` namespace!
 
@@ -195,14 +193,38 @@ void _memmove(void* src, void* dest, uint64_t size);
 
 
 
+## Dealing with strings
+MaslOS2 uses `const char*` terminated with a `\0` for strings. The strings are currently ASCII and **NOT** Unicode.
+
+
+
+
+## Stdio
+A
+
+## Random
+
+## Time / RTC
 
 ## IPC
 
-## File IO
+## Files
+
+### File IO
+
+### Special Files and Types
+
+#### Default File
+
+#### "Zip" File (.mbzf)
+
+#### Image File (.mbif)
 
 ## Syscalls
 
 ## Window Stuff
+
+## Basic Rendering
 
 ## GUI Stuff
 
@@ -250,7 +272,35 @@ NOTE: Even if you don't have an assets folder in your source code, there will st
 
 ## Other imporant things
 
+## Environment
+
 ## Libm (the MaslOS2 Stdlib)
+
+
+### Collections
+There are several collection classes.
+
+Note: The main issue with them is, that even though they are generic, your custom types will not work out of the box.
+
+You would need to add a reference to your datatype in the include headers for the collection classes.
+
+They will work with most basic types though! (`int`, `float`, `double`, `void`, `long`, `void*`, `const char*`, etc.)
+
+#### List
+
+
+#### Queue
+
+#### SyncedList
+
+### Others
+There are also other special classes.
+
+#### Lock
+
+
+
+#### 
 
 ## Sound
 There is no Sound-API for MaslOS2 yet.
