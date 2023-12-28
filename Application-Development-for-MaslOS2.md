@@ -64,9 +64,28 @@ NOTE: you will need to launch this program in the shell to see any output! This 
 * navigate to your program folder with `cd [YOUR PROGRAM NAME HERE]`.
 * run your program with `run [YOUR PROGRAM NAME HERE].elf`.
 
+If the program hangs, you can force quit it with CTRL+C.
+
+You can also attach command line arguments to the run command:
+```
+run test.elf
+run test.elf 1234 abc
+run test.elf "Text with spaces" "hello" 123
+```
+
+The command line arguments will not have the surrounding quotes and all things will be strings.
+
+
 ## Command Line Arguments
 
+In your main function, any passed command line arguments will be in the argv variable. 
+
+You can see the amount of arguments in the argc variable.
+
+
 ## Stdio
+
+## Dealing with strings
 
 ## Memory Management
 
