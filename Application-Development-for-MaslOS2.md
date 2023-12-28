@@ -472,8 +472,32 @@ uint64_t RandomInt();
 // Will get a random 64 bit Integer.
 ```
 
-
 ## Time / RTC
+
+### Time since boot
+
+
+### RTC
+
+You can get the RTC info using a syscall.
+
+The method can be found in `<libm/syscallManager.h>`.
+
+```cpp
+RTC_Info* envGetTimeRTC();
+```
+
+This will either return a new instance of the RTC_Info struct or NULL.
+
+NOTE: The instance will need to be freed after use!
+
+```cpp
+struct RTC_Info
+{
+    int Second, Minute, Hour, Day, Month, Year;
+};
+```
+
 
 ## IPC
 
