@@ -140,6 +140,7 @@ _Free(vals);
 Every application has its own Heap Manager and therefore all mallocs are actually going through that.
 
 This allows viewing the amount of active mallocs and malloced bytes. 
+
 NOTE: Please do not modify those values and only read them!
 ```cpp
 class HeapManager
