@@ -37,7 +37,7 @@ To compile the os you can use `./CRUN.sh` or `./CRUN_KVM.sh`.
 
 This should be used when you compile it initially and if you have any major changes. 
 
-Otherwise you can just use `./RUN.sh` or `./CUN_KVM.sh` respectively. They don't recompile the entire OS every time, which makes it much faster!
+Otherwise you can just use `./RUN.sh` or `./CRUN_KVM.sh` respectively. They don't recompile the entire OS every time, which makes it much faster!
 
 ### Stdlib and includes
 
