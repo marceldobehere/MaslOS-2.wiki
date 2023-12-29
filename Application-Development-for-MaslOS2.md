@@ -989,23 +989,29 @@ bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
 
 ### Info Structs
 
-The BaseInfo struct looks like this:
+They contain information for a file from the filesystem.
+
+The structs can be found in the `FilesystemInterface` (or `FsInt`) namespace, which is located in `<libm/fsStuff/fsInfo/fileSystemStructs.h>`.
+
+#### Base Info
+
+The Base Info struct looks like this:
 ```cpp
 struct BaseInfo
 {
     const char* path;
     uint16_t pathLen;
+    
     bool writeProtected;
     bool hidden;
     bool systemFile;
-    
-    BaseInfo(const char* path, bool writeProtected, bool hidden, bool systemFile);
-    BaseInfo();
 
     void Destroy();
+    // NOTE: This will free the data and the instance itself!
 };
 ```
 
+#### File Info
 
 The FileInfo struct looks like this:
 ```cpp
@@ -1016,11 +1022,13 @@ struct FileInfo
     uint64_t sizeInBytes;
     uint64_t locationInBytes;
 
-    FileInfo(BaseInfo* baseInfo, uint64_t sizeInBytes, uint64_t locationInBytes);
-
     void Destroy();
+    // NOTE: This will free the data and the instance itself!
+    //       -> This will also free the Base Info struct instance!
 };
 ```
+
+#### Folder Info
 
 The FolderInfo struct looks like this:
 ```cpp
@@ -1028,9 +1036,9 @@ struct FolderInfo
 {
     BaseInfo* baseInfo;
 
-    FolderInfo(BaseInfo* baseInfo);
-
     void Destroy();
+    // NOTE: This will free the data and the instance itself!
+    //       -> This will also free the Base Info struct instance!
 };
 ```
 
