@@ -1094,20 +1094,46 @@ class Window
 
 ```cpp
 void initWindowManagerStuff();
+// Will initilaize Stuff for Window Managemenet stuff.
+// NOTE: You should call this function at the start of your program!
 
-Window* getPartialWindow(uint64_t id);
-void updateWindow(Window* window);
-void setWindow(Window* window);
-void setWindow(uint64_t id, Window* window);
-Window* requestWindow(uint64_t id);
 Window* requestWindow();
-void deleteWindow(Window* window);
-void deleteWindow(uint64_t id);
+// Will request a new window from the desktop.
+// Will return NULL if it failed.
 
-bool SendWindowFrameBufferUpdate(Window* window, int x1, int y1, int x2, int y2);
-bool SendWindowFrameBufferUpdate(Window* window);
+
+void deleteWindow(Window* window);
+// Will try to delete the window
+// NOTE: it will not free the window instance!
+
+void deleteWindow(uint64_t id);
+// Will try to delete the window based on its window id.
 
 bool CheckForWindowClosed(Window* window);
+// Returns true if the window was closed.
+
+
+void updateWindow(Window* window);
+// Will synchronise the window with the desktop version.
+// Normally called inside the GUI-Framework or skipped by just getting a window update packet.
+
+
+void setWindow(Window* window);
+// Will send the window data to the desktop to update it there.
+
+
+Window* getPartialWindow(uint64_t id);
+// Used internally by updateWindow();
+// Returns a basic window object with just the essential fields set.
+// NOTE: This is not a full window and should only be used with the `UpdateUsingPartialWindow();` function of the other window instance you want to sync it with.
+
+
+bool SendWindowFrameBufferUpdate(Window* window, int x1, int y1, int x2, int y2);
+// Will send the specified area of the window to the desktop to be updated there.
+
+bool SendWindowFrameBufferUpdate(Window* window);
+// Will send the whole window buffer to the desktop to be updated there.
+
 ```
 
 
