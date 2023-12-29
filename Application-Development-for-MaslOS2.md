@@ -987,6 +987,55 @@ bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
 //
 ```
 
+### Info Structs
+
+The BaseInfo struct looks like this:
+```cpp
+struct BaseInfo
+{
+    const char* path;
+    uint16_t pathLen;
+    bool writeProtected;
+    bool hidden;
+    bool systemFile;
+    
+    BaseInfo(const char* path, bool writeProtected, bool hidden, bool systemFile);
+    BaseInfo();
+
+    void Destroy();
+};
+```
+
+
+The FileInfo struct looks like this:
+```cpp
+struct FileInfo
+{
+    BaseInfo* baseInfo;
+
+    uint64_t sizeInBytes;
+    uint64_t locationInBytes;
+
+    FileInfo(BaseInfo* baseInfo, uint64_t sizeInBytes, uint64_t locationInBytes);
+
+    void Destroy();
+};
+```
+
+The FolderInfo struct looks like this:
+```cpp
+struct FolderInfo
+{
+    BaseInfo* baseInfo;
+
+    FolderInfo(BaseInfo* baseInfo);
+
+    void Destroy();
+};
+```
+
+
+
 There are a few extra methods to do things with paths
 
 they are located in the `FS_EXTRA` namespace which can be found in `<libm/fsStuff/extra/fsExtra.h>`.
