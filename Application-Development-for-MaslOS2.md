@@ -1137,10 +1137,93 @@ bool SendWindowFrameBufferUpdate(Window* window);
 ```
 
 
-
 ## Basic Rendering
+If you don't want to use the GUI-Framework you can do a lot of rendering yourself.
 
-## GUI Stuff
+For that there is a `TempRenderer` class, which can be found in `<libm/rendering/basicRenderer.h>`.
+
+The class looks like this:
+```cpp
+class TempRenderer
+{
+    Point CursorPosition;
+    Framebuffer* framebuffer;
+    PSF1_FONT* psf1_font;
+    unsigned int color;
+    bool overwrite = false;
+    void putChar(char chr, int64_t xoff, int64_t yoff, uint32_t fg, uint32_t bg);
+    void putChar(char chr, int64_t xoff, int64_t yoff);
+    void delChar(int64_t xoff, int64_t yoff, uint32_t col);
+    void delChar(int64_t xoff, int64_t yoff);
+    void putStr(const char* chrs, int64_t xoff, int64_t yoff);
+    void putStr(const char *chrs, int64_t xoff, int64_t yoff, uint32_t col);
+
+    void printStr(const char* chrs);
+    void printStr(const char* chrs, bool allowEscape);
+    void printStr(const char* chrs, const char* var);
+    void printStr(const char* chrs, const char* var, bool allowEscape);
+
+    void Println();
+
+    void Print(char chr);
+    void Print(const char* chrs);
+    void Print(const char* chrs, bool allowEscape);
+    void Println(const char* chrs);
+    void Print(const char* chrs, const char* var);
+    void Println(const char* chrs, const char* var);
+
+    void Print(const char* chrs, uint32_t col);
+    void Println(const char* chrs, uint32_t col);
+    void Print(const char* chrs, const char* var, uint32_t col);
+    void Println(const char* chrs, const char* var, uint32_t col);
+
+    void Clear(uint32_t col);
+    void Clear(int64_t x1, int64_t y1, int64_t x2, int64_t y2, uint32_t col);
+    void Clear(uint32_t col, bool resetCursor);
+    void ClearDotted(uint32_t col, bool resetCursor);
+    void ClearDotted(uint32_t col);
+    void ClearButDont();
+
+    void Cls();
+    
+    TempRenderer(Framebuffer* framebuffer, PSF1_FONT* psf1_font);
+
+    void DrawImage(ImageStuff::BitmapImage* image, int64_t x, int64_t y, int64_t sx, int64_t sy);
+};
+```
+
+The renderer needs a pointer to a Framebuffer and a pointer to a PSF1\_FONT struct.
+
+The psf1 struct can be taken from `defaultRenderFont` which is located in `<libm/userEnvStuff.h>`
+
+Here is an example to use the renderer:
+```cpp
+Window* window = requestWindow();
+
+if (window == NULL)
+    return;
+
+// Create a new TempRenderer
+TempRenderer* renderer = new TempRenderer(window->Buffer, defaultRenderFont);
+
+// Clear the buffer and write "Hello, world!".
+renderer->Clear(Colors.black);
+renderer->Println("Hello, world!");
+
+// Send the whole Buffer to the Desktop to update it.
+SendWindowFrameBufferUpdate(window);
+
+// ...
+
+
+// Free the renderer
+_Free(renderer);
+```
+
+
+## GUI Framework
+
+
 
 ## Dialogs
 There are several methods to display simple Dialogs planned. (Very WIP right now)
