@@ -917,55 +917,72 @@ double approx_integral(double (*f)(double), double a, double b, double precision
 ## Filesystem
 You can interact with the filesystem with several syscalls.
 
+NOTE: Currently the FS API only supports absolute files!
+
+Also most methods which require a string will copy it, meaning that you can pass it a static string or if not, need to free the passed string after use!
+
 The syscalls are located in `<libm/syscallManager.h>`.
 
 ```cpp
 bool fsCreateFile(const char* path);
-//
+// Will try to create an empty file in the full path and return true or false depending on the success.
 
 bool fsCreateFileWithSize(const char* path, uint64_t size);
-//
+// Will try to create a file with the given size in the full path and return true or false depending on the success.
 
 bool fsCreateFolder(const char* path);
-//
+// Will try to create an empty folder in the full path and return true or false depending on the success.
 
 
 bool fsDeleteFile(const char* path);
-//
+// Will try to delete a file.
 
 bool fsDeleteFolder(const char* path);
-//
+// Will try to delete a folder and all files in it.
 
 
 bool fsRenameFile(const char* path, const char* newPath);
-//
+// Will try to rename a file.
 
 bool fsRenameFolder(const char* path, const char* newPath);
-//
+// Will try to rename a folder.
+
 
 bool fsCopyFile(const char* path, const char* newPath);
-//
+//Will try to copy a file.
 
 bool fsCopyFolder(const char* path, const char* newPath);
-//
+//Will try to copy a folder.
+
 
 bool fsFileExists(const char* path);
-//
+// Checks if a file exists.
 
 bool fsFolderExists(const char* path);
-//
+// Checks if a folder exists.
 
 
 const char** fsGetFilesInPath(const char* path, uint64_t* count);
-//
+// Will return a new array of filenames with the full paths of each file.
+// And it will set the uint64 to the amount of files.
+// It can also return NULL on error.
 // NOTE: The path should end with a '/'! ("bruh:test/")
+//       -> You will need to free the array and all of its entries after use!
 
 const char** fsGetFoldersInPath(const char* path, uint64_t* count);
-// 
+// Will return a new array of foldernames with the full paths of each folder.
+// And it will set the uint64 to the amount of folders.
+// It can also return NULL on error.
 // NOTE: The path should end with a '/'! ("bruh:test/")
+//       -> The path should end with a '/'! ("bruh:test/")
+//       -> You will need to free the array and all of its entries after use!
 
 const char** fsGetDrivesInRoot(uint64_t* count);
-//
+// Will return a new array of drive names.
+// And it will set the uint64 to the amount of drives.
+// It can also return NULL on error.
+// NOTE: The drivenames will not include ':'.
+//       -> You will need to free the array and all of its entries after use!
 
 
 FsInt::FileInfo* fsGetFileInfo(const char* path);
