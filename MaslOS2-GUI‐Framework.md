@@ -144,6 +144,9 @@ int main(int argc, char** argv)
 ### Base Component
 
 This component should not exist in it of itself but all components derive from it.
+
+The class can is located in `<libm/gui/guiStuff/components/base/baseComponent.h>`.
+
 It looks like this:
 ```cpp
 class BaseComponent
@@ -186,26 +189,141 @@ class BaseComponent
 };
 ```
 
+The Component Type enum looks like this:
+```cpp
+enum ComponentType : uint8_t
+{
+    NONE = 0,
+    SCREEN = 1,
+    RECT = 2,
+    BOX = 3,
+    TEXT = 4,
+    BUTTON = 5,
+    TEXTFIELD = 6,
+    IMAGE_RECT = 7,
+    CANVAS = 8,
+    ADVANCED_TEXT = 9
+};
+```
+
 
 ### Rectangle Component
 
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
+
 ### Box Component
+
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
 
 ### Button Component
 
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
+
 ### Text Component
+
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
 
 ### Advanced Text Component
 
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
+
 ### Textfield Component
+
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
 
 ### Image Rectangle Component
 
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
+
 ### Canvas Component
+
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
 
 ### Screen Component
 
+The class can is located in `<libm/gui/guiStuff/components/>`.
+
+It looks like this:
+```cpp
+
+```
+
+
 ## Component Renderer
+
+The class can is located in `<libm/gui/guiStuff/componentRenderer.h>`.
+
+It looks like this:
+```cpp
+class ComponentRenderer
+{
+    ComponentFramebuffer* componentFrameBuffer;
+    uint32_t bgCol = 0;
+    PSF1_FONT* font;
+
+
+    ComponentRenderer(ComponentSize size);
+    void Resize(ComponentSize size, bool paint);
+    void Render(Position componentPosition, Field field, ComponentFramebuffer* to);
+    void Fill(uint32_t col);
+    void Fill(uint32_t col, Field field);
+
+    Position PrintString(char chr, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent);
+    Position PrintString(const char *chrs, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent, bool center);
+    Position PrintString(char chr, Position pos, uint32_t fgCol);
+    Position PrintString(const char *chrs, Position pos, uint32_t fgCol);
+
+    void Free();
+};
+```
+
 
 ## MAAB Bindings
 
