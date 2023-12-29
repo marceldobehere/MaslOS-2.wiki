@@ -908,6 +908,23 @@ bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
 bool fsReadFile(const char* path, void** buffer, uint64_t* byteCount);
 ```
 
+There are a few extra methods to do things with paths
+
+they are located in the `FS_EXTRA` namespace which can be found in `<libm/fsStuff/extra/fsExtra.h>`.
+
+NOTE: They return a new instance, which you will need to free after use!
+
+```cpp
+char* GetDriveNameFromFullPath(const char* path);
+// Will get the drive name from a path.
+
+char* GetFilePathFromFullPath(const char* path);
+// Will get the pure file name from a path.
+
+char* GetFolderPathFromFullPath(const char* path);
+// Will get the folder path from a path.
+```
+
 ## Syscalls
 There are several syscalls that have been covered already.
 
