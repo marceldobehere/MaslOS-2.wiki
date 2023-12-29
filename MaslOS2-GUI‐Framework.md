@@ -19,13 +19,54 @@ You can learn how to create a simple program [here](https://github.com/marceldob
 Here is the code for a simple GUI program:
 ```cpp
 #include <libm/gui/guiInstance.h>
+#include <libm/gui/guiStuff/components/rectangle/rectangleComponent.h>
 #include <libm/wmStuff/wmStuff.h>
 #include <libm/cstrTools.h>
+#include <libm/heap/heap.h>
+
+using namespace GuiComponentStuff;
 
 int main(int argc, char** argv)
 {
+    initWindowManagerStuff();
+ 
+    // Request Window
+    Window* window = requestWindow();
+    if (window == NULL)
+        return -1;
+    
+    // Set the title
+    _Free(window->Title);
+    window->Title = StrCopy("Hello World!");
 
+    // Set the width and height to 200x200
+    window->Dimensions.width = 200;
+    window->Dimensions.height = 200;
 
+    // Actually send the changes to the desktop
+    setWindow(window);
+
+    // Create the GUI Instance and initialize it
+    GuiInstance* gui = new GuiInstance(window);
+    testGui->Init();
+
+    // Create a purple rectangle with the size 60x20 which is a child of the main screen component.
+    RectangleComponent* testRect = new RectangleComponent(Colors.purple, ComponentSize(60, 20), testGui->screen);
+    // Set the position to (100, 20)
+    testRect->position = Position(100, 20);
+    
+    // Add the rectangle to the actual screen component.
+    testGui->screen->children->Add(testRect);
+
+    // Our program should run as long as our main window is open
+    while (!CheckForWindowClosed(window))
+    {
+        // Update and render the frame
+        testGui->Render(true);
+
+        // Wait until we get a message
+        programWaitMsg();
+    }
 
     return 0;
 }
