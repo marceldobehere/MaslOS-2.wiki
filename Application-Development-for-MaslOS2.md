@@ -413,7 +413,7 @@ struct StdioInst
 };
 ```
 
-#### Printf / Printlnf formatting
+### Printf / Printlnf formatting
 ```cpp
 // Formatting options:
 //  -  %s ->   string
