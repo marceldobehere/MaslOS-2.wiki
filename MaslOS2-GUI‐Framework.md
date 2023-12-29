@@ -193,6 +193,8 @@ class BaseComponent
 };
 ```
 
+#### Component Type
+
 The Component Type enum looks like this:
 ```cpp
 enum ComponentType : uint8_t
@@ -209,6 +211,13 @@ enum ComponentType : uint8_t
     ADVANCED_TEXT = 9
 };
 ```
+
+#### Component Position
+
+
+#### Component Size
+Important bc it can scale!
+
 
 
 ### Rectangle Component
