@@ -1533,6 +1533,8 @@ template <typename T> class SyncedList
 
 There a few classes to work with the custom file formats so you can parse them and or write them.
 
+They are a bit wonky, outdated and weird to use but they will be improved upon at a later time.
+
 NOTE: Please read the things **carefully**, as the File classes behave differently from most things in MaslOS2!
 
 #### Default File
