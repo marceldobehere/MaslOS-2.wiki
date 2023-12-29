@@ -1533,6 +1533,7 @@ template <typename T> class SyncedList
 
 There a few classes to work with the custom file formats so you can parse them and or write them.
 
+NOTE: Please read the things **carefully**, as the File classes behave differently from most things in MaslOS2!
 
 #### Default File
 
@@ -1575,7 +1576,7 @@ They are a custom format for simple archive files.
 
 They can only store files in them and not folders.
 
-Though they can of course store more .mbzf files in them.
+Though they can of course store more [.mbzf](https://github.com/marceldobehere/FOLDER-TO-MBZF) files in them.
 
 The class can be found in `<libm/zips/basicZip.h>`.
 
@@ -1629,7 +1630,7 @@ They are in the `ImageStuff` namespace, which is located in `<libm/images>`.
 
 This class is responsible for parsing Image Files.
 
-Currently it can deal with .mbif files, which are a custom image format.
+Currently it can deal with [.mbif](https://github.com/marceldobehere/IMAGE-TO-MBIF) files, which are a custom image format.
 
 I plan on adding support for .bmp files soon-ish.
 
@@ -1648,11 +1649,15 @@ struct BitmapImage
 
 There are two main methods:
 ```
-BitmapImage* ConvertBufferToBitmapImage(char* buffer, uint64_t size);
-//
-
 BitmapImage* ConvertFileToBitmapImage(FileStuff::DefaultFile* file);
-//
+// This will create a new bitmap image file from a default file or NULL if it failed.
+// NOTE: This is identical to calling the `ConvertBufferToBitmapImage()` below with the file data. 
+//       -> Please take a look at the notes there!
+
+BitmapImage* ConvertBufferToBitmapImage(char* buffer, uint64_t size);
+// This will return a new instance of a Bitmap Image with the image data or return NULL if it failed.
+// NOTE: The data will be copied over, which means that the Bitmap Image does not depend on the buffer after creation!
+//       -> This also means that you will need to free the Buffer and instance itself though!
 ```
 
 
