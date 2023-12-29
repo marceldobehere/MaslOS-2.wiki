@@ -1476,10 +1476,13 @@ template <typename T> class List
 {
     List<T>(uint64_t capacity);
     List<T>();
+    // Constructs a List.
 
     void Free();
+    // Will free the internal array, but not the instance itself. (If it was created using new)
 
     List<T> Clone(); 
+    // Will clone the list.
 
     uint64_t GetCount();
     uint64_t GetCapacity();
@@ -1488,8 +1491,11 @@ template <typename T> class List
     bool Contains(T item);
 
     void Add(T item);
+    // Will try to add an element to the end of the list.
     void AddIfUnique(T item);
+    // Will add an element if it doesnt exist in the list already.
     void InsertAt(T item, int64_t index);
+    // Will try to insert an item into the list at a specific position.
 
     void Clear();
     void RemoveAt(int64_t index);
@@ -1513,19 +1519,34 @@ template <typename T> class Queue
 {
     Queue<T>(int64_t size);
     Queue<T>();
+    // Constructs a Queue.
 
     void Free();
+    // Will free the internal array, but not the instance itself. (If it was created using new)
+
 
     int64_t GetCount();
+    // Will get the amount of items in the queue.
+
 
     void Enqueue(T item);
+    // Will enqueue an item to the end of the queue.
 
     T Dequeue();
+    // Will try to dequeue the first item in the queue. 
+    // NOTE: it will panic if the queue is empty!
+
     void Clear();
-    
-    // Special Stuff
+    // Will clear the queue.
+
+
     T* First(bool (*condFunction)(T));
+    // This will get a pointer to the first element where the specified function would return true.
+    // NOTE: You should not use this under normal circumstances and be extremely careful!
+
     void Remove(T* item);
+    // This will remove a pointer from a queue. 
+    // NOTE: This should only be used with the method above!
 };
 ```
 
@@ -1537,23 +1558,36 @@ The special thing is that the orders of the contents do not matter, only the con
 
 For now this is only needed inside the Desktop.
 
+This is meant to have a synchronized list where you can move the elements around only.
 
 You can include the SyncedList Class from `<libm/syncedList/syncedList_all.h>`.
 ```cpp
 template <typename T> class SyncedList
 {
     SyncedList<T>(List<T>* list);
+    // Will construct it with the link to the other list instance.
+
     void Free();
+    // Will free the internal list but not the instance itself.
 
     uint64_t GetCount();
     uint64_t GetCapacity();
     int64_t GetIndexOf(T item);
 
     void Sync();
+    // Will synchronize itself with the remote list.
+
+
     void Move(int64_t from, int64_t to);
+    // Will move an element from one position to another.
+
     void Move(T item, int64_t to);
-    T& operator[](uint64_t index);
+    // Will move the first occurence of the item to the specified position.
+
+
     T ElementAt(uint64_t index);
+
+    T& operator[](uint64_t index);
 };
 ```
 
