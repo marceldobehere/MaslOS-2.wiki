@@ -986,10 +986,12 @@ const char** fsGetDrivesInRoot(uint64_t* count);
 
 
 FsInt::FileInfo* fsGetFileInfo(const char* path);
-//
+// Will try to get information on a file and return a new instance of FileInfo or NULL on error.
+// NOTE: Please take a look at the FileInfo docs below to know how to use it.
 
 FsInt::FolderInfo* fsGetFolderInfo(const char* path);
-//
+// Will try to get information on a folder and return a new instance of FolderInfo or NULL on error.
+// NOTE: Please take a look at the FolderInfo docs below to know how to use it.
 
 
 bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t start, uint64_t byteCount);
