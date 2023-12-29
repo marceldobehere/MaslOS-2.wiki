@@ -1491,11 +1491,11 @@ The methods can be found in `<libm/dialogStuff/dialogStuff.h>` and are in the na
 ### OpenFileDialog
 ```cpp
 const char* OpenFileDialog(); 
-// Will launch an OpenFileDialog on the root directory.
+// Will launch an OpenFileDialog in the root directory.
 
 const char* OpenFileDialog(const char* path); 
-// Will launch an OpenFileDialog on a specific directory. 
-// Make sure to end the path with a "/"! (Example "bruh:programs/")
+// Will launch an OpenFileDialog in a specific directory. 
+// NOTE: Make sure to end the path with a "/"! (Example "bruh:programs/")
 ```
 
 Calling the dialog functions will make the program wait until the dialog is finished or closed.
@@ -1503,7 +1503,19 @@ If a file was selected successfully, it will return a string with the complete f
 If the Dialog was closed or cancelled, it will return NULL.
 
 ### SaveFileDialog
-not implemented yet.
+```cpp
+const char* SaveFileDialog();
+// Will launch a SaveFileDialog in the root directory.
+
+const char* SaveFileDialog(const char* path);
+// Will launch a SaveFileDialog in a specific directory. 
+// NOTE: Make sure to end the path with a "/"! (Example "bruh:programs/")
+```
+
+Calling the dialog functions will make the program wait until the dialog is finished or closed.
+If a file was selected successfully, it will return a string with the complete filepath. (Which you will need to free after use)
+If the Dialog was closed or cancelled, it will return NULL.
+
 
 ### BasicInfoDialog
 not implemented yet.
