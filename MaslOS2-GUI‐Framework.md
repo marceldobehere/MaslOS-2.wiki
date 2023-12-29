@@ -6,10 +6,24 @@ Here are the most important things surrounding the GUI-Framework in MaslOS2.
 
 ### Components and how to create/add them
 
+Components all derive from a Base Component class.
+All Components have Base Attributes and Specific Attributes.
+
+NOTE: They should also have a unique ID!
+
+Some IDs are reserved or used by default, which you should change.
+
+#### Reserved/Default IDs
+The screen component has a default id of `1234`.
+
+Button Components create Subcomponents. 
+* The inner rectangle component will have the id of `123401`.
+* The inner text component will have the id of `123402`.
+* When creating buttons, you should update the Subcomponent ids.
+
 You can create a component in two ways:
 
 #### Creating a component using the GUI Instance
-
 
 
 An Example would be:
@@ -27,7 +41,7 @@ button->size.FixedY = 20;
 
 // Set the text
 _Free(button->textComp->text);
-button->textComp->text = StrCopy("Restart");
+button->textComp->text = StrCopy("Click me");
 ```
 
 #### Creating a component using the component class itself
