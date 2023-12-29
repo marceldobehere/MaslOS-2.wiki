@@ -1648,7 +1648,7 @@ struct BitmapImage
 ```
 
 There are two main methods:
-```
+```cpp
 BitmapImage* ConvertFileToBitmapImage(FileStuff::DefaultFile* file);
 // This will create a new bitmap image file from a default file or NULL if it failed.
 // NOTE: This is identical to calling the `ConvertBufferToBitmapImage()` below with the file data. 
