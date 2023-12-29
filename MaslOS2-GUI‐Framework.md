@@ -258,41 +258,110 @@ It looks like this:
 
 ### Textfield Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/textField/textFieldComponent.h>`.
 
 It looks like this:
 ```cpp
+class TextFieldComponent
+{
+    BoxComponent* actualTextFieldStuff;
+    TextComponent* textComp;
+    RectangleComponent* rectComp;
+    
+    uint32_t textCol;
+    uint32_t bgCol;
 
+    bool mouseHover = false;
+    bool mouseClick = false;
+
+    void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
+    void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
+
+    void* AdvancedKeyHitCallBackHelp;
+    bool (*AdvancedKeyHitCallBack)(void* bruh, BaseComponent*, KeyHitEventInfo); // true if print
+
+    TextFieldComponent(uint32_t textCol, uint32_t bgCol, ComponentSize size, Position position, BaseComponent* parent);
+};
 ```
 
 
 ### Image Rectangle Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/imageRect/imageRectangleComponent.h>`.
 
 It looks like this:
 ```cpp
+class ImageRectangleComponent
+{
+    const char* imagePath = "";
+    const char* oldPath = "";
+    ImageStuff::BitmapImage* image = NULL;
+    
+    void RenderImg();
+    void GetImageFromPath(const char* path);
 
+    ImageRectangleComponent(const char* path, ComponentSize size, BaseComponent* parent);
+};
 ```
 
 
 ### Canvas Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/canvas/canvasComponent.h>`.
 
 It looks like this:
 ```cpp
+class CanvasComponent
+{
+    uint32_t bgColor;
+    PSF1_FONT* font;
 
+    CanvasComponent(uint32_t bgColor, ComponentSize size, BaseComponent* parent);
+
+
+    void Clear();
+    void Clear(bool update);
+    void UpdateCanvas();
+    void UpdateCanvas(int x, int y);
+    void UpdateCanvas(int x, int y, int w, int h);
+    void UpdateCanvas(Field field);
+    
+
+    void DrawPixel(int x, int y, uint32_t col, bool update);
+    void DrawBlob(int x, int y, uint32_t col, int size);
+    void DrawLine(int x1, int y1, int x2, int y2, uint32_t col, int size);
+    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);
+    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside);
+    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside, bool update);
+    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside, bool update);
+    void DrawChar(int sX, int sY, uint32_t fg,  int size, char c);
+    void DrawChar(int sX, int sY, uint32_t fg, uint32_t bg, int size, char c);
+    void DrawText(int sX, int sY, uint32_t fg, uint32_t bg, int size, const char* text);
+    void DrawText(int sX, int sY, uint32_t col, int size, const char* text);
+    void DrawTri(int x1, int y1, int x2, int y2, int x3, int y3, uint32_t col, int size);
+};
 ```
 
 
 ### Screen Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/screenComponent/screenComponent.h>`.
 
 It looks like this:
 ```cpp
-
+class ScreenComponent
+{
+    public:
+    BaseComponent* selectedComponent = NULL;
+    Window* window;
+    List<BaseComponent*>* children;
+    uint32_t backgroundColor = 0;
+    BaseComponent* tempSelectedComponent = NULL;
+    List<Field>* finalUpdatedFields;
+    List<Field>* childrenFields;
+    List<bool>* childrenHidden;
+    GuiInstance* guiInstance;
+};
 ```
 
 
