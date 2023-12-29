@@ -17,7 +17,7 @@ An Example would be:
 // Create the component
 // NOTE: You will need to give it a unique ID!
 gui->CreateComponentWithId(123456, ComponentType::BUTTON);
-ButtonComponent* button = (ButtonComponent*)guiInstance->GetComponentFromId(123456);
+ButtonComponent* button = (ButtonComponent*)gui->GetComponentFromId(123456);
 
 // Set the position and size
 button->position.x = 52;
