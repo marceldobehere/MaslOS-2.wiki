@@ -475,6 +475,30 @@ const char* readLine();
 // NOTE: this will be a new instance, so you will need to free it after use!
 ```
 
+Here is an example as the child process:
+```cpp
+// Init Stdio and create a logger window if dont have a stdio attached.
+initStdio(true);
+
+// Ask for name
+println("What is your name?");
+
+// Read user input
+const char* name = readLine();
+if (name== NULL)
+    return;
+println();
+
+// Write greeting
+print("Hello, ");
+print(name);
+println("!");
+
+// Free
+_Free(name);
+```
+
+
 ### Stdio as the parent process
 If you launch a new process, you can attach stdio to it, so you can communicate with it.
 
@@ -516,14 +540,65 @@ const char* readLine(StdioInst* other);
 // NOTE: this will be a new instance, so you will need to free it after use!
 ```
 
+
+Here is an example as the parent process:
+```cpp
+// Launch a process
+uint64_t pid = startProcess("bruh:programs/logger/logger.elf", 0, NULL, "");
+if (pid == 0)
+    return;
+
+// Create the Stdio instance
+StdioInst* stdio = initStdio(pid);
+if (stdio == NULL)
+    return NULL;
+
+// Write "Hello, world!"
+println("Hello, world!", currStdio);
+
+// ...
+
+// Free
+stdio->Free();
+_Free(stdio);
+```
+
+
 ### Stdio as a client with other processes.
-You can talk with several other "parent" processes as a child.
+You can talk with several other "parent" processes as a child. 
+
+NOTE: Under normal circumstances you will not need this.
+
+
+This is useful if your process expects to be a parent process for whatever reason.
 
 You will need to use the same methods as above, but the initialization is different.
 ```cpp
 StdioInst* initStdioClient(uint64_t pid);
 ```
 
+
+Here is an example as a client:
+```cpp
+// Launch a process
+uint64_t pid = startProcess("bruh:programs/magic/magic.elf", 0, NULL, "");
+if (pid == 0)
+    return;
+
+// Create the Stdio instance
+StdioInst* stdio = initStdioClient(pid);
+if (stdio == NULL)
+    return NULL;
+
+// Write "Hello, world!"
+println("Hello, world!", currStdio);
+
+// ...
+
+// Free
+stdio->Free();
+_Free(stdio);
+```
 
 ## Random
 There are a few methods for getting random values can be found in `<libm/rnd/rnd.h>`
