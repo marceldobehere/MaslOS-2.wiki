@@ -1282,7 +1282,7 @@ _Free(renderer);
 
 
 ## GUI Framework
-Send help
+Since there is quite a lot of stuff regarding the GUI Framework, I have a seperate wiki page for it [here](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework).
 
 
 ## Dialogs
