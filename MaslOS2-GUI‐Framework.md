@@ -3,6 +3,10 @@ Here are the most important things surrounding the GUI-Framework in MaslOS2.
 ## Basics
 
 ### Important Classes
+For GUI Framework dev important classes are:
+* Window
+* GuiInstance
+* The component classes
 
 ### Components and how to create/add them
 
@@ -138,6 +142,50 @@ int main(int argc, char** argv)
 ## Components
 
 ### Base Component
+
+This component should not exist in it of itself but all components derive from it.
+It looks like this:
+```cpp
+class BaseComponent
+{
+    // Basic Attributes
+    BaseComponent* parent;
+    ComponentSize size;
+    Position position;
+    ComponentType componentType;
+    ComponentRenderer* renderer;
+    bool hidden;
+    int64_t id;
+
+    // Function Pointers, which can be overridden from the outside too
+    void (*RenderFunc)(void* bruh, Field);
+    void (*CheckUpdatesFunc)(void* bruh);
+    void (*MouseClickedFunc)(void* bruh, MouseClickEventInfo);
+    void (*KeyHitFunc)(void* bruh, KeyHitEventInfo);
+    void (*DestroyFunc)(void* bruh, bool, void (*)(BaseComponent* comp));
+    ComponentSize (*GetActualComponentSizeFunc)(void* bruh);
+    bool (*SetAttributeFunc)(void* bruh, int32_t, uint64_t);
+    uint64_t (*GetAttributeFunc)(void* bruh, int32_t);
+    int (*GetAttributeSizeFunc)(void* bruh, int32_t);
+
+    // The actual functions
+    ComponentSize GetActualComponentSize();
+    Position GetAbsoluteComponentPosition();
+    void* GetGuiInstance();
+    void* GetScreen();
+    bool IsVisible();
+
+    void MouseClicked(MouseClickEventInfo info);
+    void KeyHit(KeyHitEventInfo info);
+
+    void Render(Field field);
+    void CheckUpdates();
+    bool Destroy(bool destroyChildren, void (*callBackFunc)(BaseComponent* comp));
+
+    Field GetFieldWithPos();
+};
+```
+
 
 ### Rectangle Component
 
