@@ -413,35 +413,66 @@ struct StdioInst
 };
 ```
 
+#### Printf / Printlnf formatting
+```cpp
+// Formatting options:
+//  -  %s ->   string
+//  -  %c ->   char
+//  -  %d/i -> int (32 bit)
+//  -  %D/I -> int (64 bit)
+//  -  %x ->   hex (32 bit)
+//  -  %X ->   hex (64 bit)
+//  -  %b ->   byte
+//  -  %B ->   bool
+//  -  %f ->   float
+//  -  %F ->   double
+//  -  %% ->   %
+```
+
 
 ### Stdio as the child process
 Most applications will use stdio as the child process, since they will be called.
 
+
 ```cpp
 extern StdioInst* parent;
-void initStdio(bool needLoggerWindow);
+// The parent Stdio Instance.
 
-// Print to parent
+void initStdio(bool needLoggerWindow);
+// Initializes Stdio
+// If needLoggerWindow is true and there is no Stdio attached from the parent, it will create an extra logger window.
+
+
+// Printing
 void print(char chr);
 void print(const char* str);
+
 void println();
 void println(char chr);
 void println(const char* str);
+
 void printlnf(const char* str, ...);
 void printf(const char* str, ...);
 
-// Read from parent
-int read(); // returns a char or -1 if there is no data
+
+int read(); 
+// Returns a char or -1 if there is no data
+
 bool available();
+// Returns true if a char is avaiable to read.
 
-// Send bytes to parent
+
 void sendBytes(uint8_t* bytes, uint64_t size);
+// Send x bytes to the parent
 
-// Read bytes from parent
 uint64_t readBytes(uint8_t* bytes, uint64_t size);
+// Tries to read x bytes from the parent into the buffer
+// Returns the amount of bytes read.
 
-// Read line from parent
+
 const char* readLine();
+// Will read a line from the parent and return the string.
+// NOTE: this will be a new instance, so you will need to free it after use!
 ```
 
 ### Stdio as the parent process
@@ -449,28 +480,40 @@ If you launch a new process, you can attach stdio to it, so you can communicate 
 
 ```cpp
 StdioInst* initStdio(uint64_t pid);
+// Initializes/Attaches Stdio to a child process
+// It will return a new Stdio Instance.
+// NOTE: you will need to free it after use!
 
-// Print to any
+
 void print(char chr, StdioInst* other);
 void print(const char* str, StdioInst* other);
+
 void println(StdioInst* other);
 void println(char chr, StdioInst* other);
 void println(const char* str, StdioInst* other);
+
 void printlnf(StdioInst* other, const char* str, ...);
 void printf(StdioInst* other, const char* str, ...);
 
-// Read from any
+
 int read(StdioInst* other);
+// Returns a char or -1 if there is no data
+
 bool available(StdioInst* other);
+// Returns true if a char is avaiable to read.
 
-// Send bytes to any
+
 void sendBytes(uint8_t* bytes, uint64_t size, StdioInst* other);
+// Sends x bytes to the other instance
 
-// Read bytes from any
 uint64_t readBytes(uint8_t* bytes, uint64_t size, StdioInst* other);
+// Tries to read x bytes from the parent into the buffer
+// Returns the amount of bytes read.
 
-// Read line from any
+
 const char* readLine(StdioInst* other);
+// Will read a line from the other and return the string.
+// NOTE: this will be a new instance, so you will need to free it after use!
 ```
 
 ### Stdio as a client with other processes.
@@ -1239,7 +1282,7 @@ _Free(renderer);
 
 
 ## GUI Framework
-
+Send help
 
 
 ## Dialogs
