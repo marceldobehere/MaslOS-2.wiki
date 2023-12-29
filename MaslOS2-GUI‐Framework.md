@@ -6,6 +6,54 @@ Here are the most important things surrounding the GUI-Framework in MaslOS2.
 
 ### Components and how to create/add them
 
+You can create a component in two ways:
+
+#### Creating a component using the GUI Instance
+
+
+
+An Example would be:
+```cpp
+// Create the component
+// NOTE: You will need to give it a unique ID!
+gui->CreateComponentWithId(123456, ComponentType::BUTTON);
+ButtonComponent* button = (ButtonComponent*)guiInstance->GetComponentFromId(123456);
+
+// Set the position and size
+button->position.x = 52;
+button->position.y = 0;
+button->size.FixedX = 50;
+button->size.FixedY = 20;
+
+// Set the text
+_Free(button->textComp->text);
+button->textComp->text = StrCopy("Restart");
+```
+
+#### Creating a component using the component class itself
+
+
+An Example would be:
+```cpp
+// Create the component
+TextComponent* txt = new TextComponent(
+    gui->screen, // parent
+    Colors.black, // background color
+    Colors.white, // foreground color
+    "Hello!\nThis is an amazing test.", // text, which has several lines
+    Position(200, 90) // a position
+);
+
+// Add the component to the main screen
+gui->screen->children->Add(txt);
+```
+
+### Deleting Components
+In contrast to most libm classes, components don't have a Free function, but rather a Destroy function.
+
+The important difference is that Destroy also deletes the instance itself!
+
+
 ### Event Handling
 
 ### The Render Loop
@@ -51,18 +99,18 @@ int main(int argc, char** argv)
     testGui->Init();
 
     // Create a purple rectangle with the size 60x20 which is a child of the main screen component.
-    RectangleComponent* testRect = new RectangleComponent(Colors.purple, ComponentSize(60, 20), testGui->screen);
+    RectangleComponent* testRect = new RectangleComponent(Colors.purple, ComponentSize(60, 20), gui->screen);
     // Set the position to (100, 20)
     testRect->position = Position(100, 20);
     
     // Add the rectangle to the actual screen component.
-    testGui->screen->children->Add(testRect);
+    gui->screen->children->Add(testRect);
 
     // Our program should run as long as our main window is open
     while (!CheckForWindowClosed(window))
     {
         // Update and render the frame
-        testGui->Render(true);
+        gui->Render(true);
 
         // Wait until we get a message
         programWaitMsg();
