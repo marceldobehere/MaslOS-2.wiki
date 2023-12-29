@@ -1594,14 +1594,28 @@ There are also a few methods to deal with them.
 These are located in the inner `ZIP` namespace
 
 ```cpp
-FileStuff::DefaultFile* GetFileFromFileName(ZIPFile* zip, const char* filename);
-//
-
 ZIPFile* GetZIPFromDefaultFile(FileStuff::DefaultFile* file);
-//
+// This will create a new zip file from a default file or NULL if it failed.
+// NOTE: This is identical to calling the `GetZIPFromBuffer()` below with the file data. 
+//       -> Please take a look at the notes there!
 
 ZIPFile* GetZIPFromBuffer(void* buffer, uint64_t size);
-//
+// This will create a new zip file from a buffer or NULL if it failed.
+// NOTE: The Buffer will only be referenced and NOT copied. !! PLEASE WATCH OUT !!
+//       -> Some things will be allocated!
+//       -> This means that if you free it, you need to:
+//          -> Go through the file array
+//             -> Free the filename of every file entry
+//          -> Free the file array
+//          -> Free the instance itself.
+//       -> I should probably add a free/destroy function for it, since this can cause issues. (will do someday)
+
+FileStuff::DefaultFile* GetFileFromFileName(ZIPFile* zip, const char* filename);
+// This will search through the zip for a file with a given filename.
+// This will return a pointer to the file entry in the zip files array or NULL.
+// NOTE: This will not create a new instance or copy any data.
+//      -> This means that you do NOT have to free this pointer
+//      -> This also means that you should NOT USE this after freeing the main zip file!
 ```
 
 #### Images
