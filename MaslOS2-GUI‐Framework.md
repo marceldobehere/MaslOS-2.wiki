@@ -239,20 +239,75 @@ It looks like this:
 
 ### Text Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/text/textComponent.h>`.
 
 It looks like this:
 ```cpp
+class TextComponent
+{
+    uint32_t bgColor;
+    uint32_t fgColor;
+    uint32_t bgColorOld;
+    uint32_t fgColorOld;
+    const char* text;
+    const char* oldText;
+    bool center = false;
+    bool oldCenter = false;
+    bool useFixedSize = false;
 
+    TextComponent(BaseComponent* parent, uint32_t bgColor, uint32_t fgColor, const char* text, Position position);
+    void MouseClicked(MouseClickEventInfo info);
+    void KeyHit(KeyHitEventInfo info);
+    void Render(Field field);
+    void CheckUpdates();
+    void Destroy(bool destroyChildren, void (*callBackFunc)(BaseComponent* comp));
+    ComponentSize GetActualComponentSize();
+
+    bool SetAttribute(int32_t type, uint64_t val);
+    uint64_t GetAttribute(int32_t type);
+    int GetAttributeSize(int32_t type);
+};
 ```
 
 ### Advanced Text Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/advancedText/advancedTextComponent.h>`.
 
 It looks like this:
 ```cpp
+class AdvancedTextComponent
+{
+    AdvancedTextComponent(uint32_t foregroundColor, uint32_t backgroundColor, ComponentSize size, BaseComponent* parent);
 
+    bool redirectToSerial;
+    int32_t scrollX, scrollY, oldScrollX, oldScrollY, oldHeight, oldWidth;
+    uint32_t backgroundColor;
+    uint32_t foregroundColor;
+    List<List<ConsoleChar>*> textData;
+    ConsoleChar* tempPixels;
+    ConsoleChar* tempPixels2;
+
+    void WriteText(const char* text);
+    bool RenderCalled;
+    void Reload();
+    void DoRender();
+    void RenderCharChanges();
+    void Clear();
+    void SetWindow(Window* window);
+
+    void Println();
+    void Print(const char* msg);
+    void Print(const char* chrs, const char* var);
+    void Print(char chr);
+    void Print(const char* chrs, uint32_t col);
+    void Print(const char* chrs, const char* var, uint32_t col);
+    void DeleteLastCharInLine();
+
+    void Println(const char* msg);
+    void Println(const char* chrs, const char* var);
+    void Println(const char* chrs, uint32_t col);
+    void Println(const char* chrs, const char* var, uint32_t col);
+};
 ```
 
 
