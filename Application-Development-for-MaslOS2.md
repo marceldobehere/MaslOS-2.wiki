@@ -958,9 +958,11 @@ bool fsFolderExists(const char* path);
 
 const char** fsGetFilesInPath(const char* path, uint64_t* count);
 //
+// NOTE: The path should end with a '/'! ("bruh:test/")
 
 const char** fsGetFoldersInPath(const char* path, uint64_t* count);
-//
+// 
+// NOTE: The path should end with a '/'! ("bruh:test/")
 
 const char** fsGetDrivesInRoot(uint64_t* count);
 //
@@ -1052,13 +1054,16 @@ NOTE: They return a new instance, which you will need to free after use!
 
 ```cpp
 char* GetDriveNameFromFullPath(const char* path);
-// Will get the drive name from a path.
+// Will get the drive name from a path or NULL if it failed.
+// "bruh:test/123/abc.txt" -> "bruh"
 
 char* GetFilePathFromFullPath(const char* path);
-// Will get the pure file name from a path.
+// Will get the pure file name from a path or NULL if it failed.
+// "bruh:test/123/abc.txt" -> "abc.txt"
 
 char* GetFolderPathFromFullPath(const char* path);
-// Will get the folder path from a path.
+// Will get the folder path from a pathor NULL if it failed.
+"bruh:test/123/abc.txt" -> "test/123"
 ```
 
 ## Syscalls
