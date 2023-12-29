@@ -995,17 +995,21 @@ FsInt::FolderInfo* fsGetFolderInfo(const char* path);
 
 
 bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t start, uint64_t byteCount);
-//
+// Will try to read an amount of data into a buffer from a file starting at any point and return true or false depending on the success.
 
 bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t byteCount);
-//
+// Will try to read an amount of data into a buffer from a file starting at the start and return true or false depending on the success.
 
 bool fsReadFile(const char* path, void** buffer, uint64_t* byteCount);
-//
+// Will try to read all contents of a file and write it into a newly created buffer and return true or false depending on the success.
+// It will also save the file size into the uint64t pointed to.
+// The buffer can also be set to NULL.
+// NOTE: You will need to free the buffer after use!
 
 
 bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
-//
+// Will try to write data into a a file and will return true or false depending on the success.
+// NOTE: The buffer will be copied, so you need to free it after use!
 ```
 
 ### Info Structs
