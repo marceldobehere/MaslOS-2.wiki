@@ -921,34 +921,70 @@ The syscalls are located in `<libm/syscallManager.h>`.
 
 ```cpp
 bool fsCreateFile(const char* path);
+//
+
 bool fsCreateFileWithSize(const char* path, uint64_t size);
+//
+
 bool fsCreateFolder(const char* path);
+//
+
 
 bool fsDeleteFile(const char* path);
+//
+
 bool fsDeleteFolder(const char* path);
+//
+
 
 bool fsRenameFile(const char* path, const char* newPath);
+//
+
 bool fsRenameFolder(const char* path, const char* newPath);
+//
 
 bool fsCopyFile(const char* path, const char* newPath);
+//
+
 bool fsCopyFolder(const char* path, const char* newPath);
+//
 
 bool fsFileExists(const char* path);
+//
+
 bool fsFolderExists(const char* path);
+//
+
 
 const char** fsGetFilesInPath(const char* path, uint64_t* count);
+//
+
 const char** fsGetFoldersInPath(const char* path, uint64_t* count);
+//
+
 const char** fsGetDrivesInRoot(uint64_t* count);
+//
+
 
 FsInt::FileInfo* fsGetFileInfo(const char* path);
+//
+
 FsInt::FolderInfo* fsGetFolderInfo(const char* path);
+//
+
 
 bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t start, uint64_t byteCount);
+//
 
 bool fsReadFileIntoBuffer(const char* path, void* buffer, uint64_t byteCount);
-bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
+//
 
 bool fsReadFile(const char* path, void** buffer, uint64_t* byteCount);
+//
+
+
+bool fsWriteFileFromBuffer(const char* path, void* buffer, uint64_t byteCount);
+//
 ```
 
 There are a few extra methods to do things with paths
@@ -1333,13 +1369,8 @@ NOTE: Even if you don't have an assets folder in your source code, there will st
 
 ## Libm (the MaslOS2 Stdlib)
 
-### File Classes
+Libm also holds a few other things, which can be useful.
 
-#### Default File
-
-#### "Zip" File (.mbzf)
-
-#### Image File (.mbif)
 
 ### Collections
 There are several collection classes.
@@ -1441,6 +1472,119 @@ template <typename T> class SyncedList
 };
 ```
 
+### File Classes
+
+There a few classes to work with the custom file formats so you can parse them and or write them.
+
+
+#### Default File
+
+They are the base file struct, which can be used to convert them to other files.
+
+The class can be found in `<libm/files/defaultFile.h>`.
+
+```cpp
+struct DefaultFile
+{
+    int64_t size;
+    int32_t filenameSize;
+    
+    char* filename;
+    void* fileData;
+};
+```
+
+You can construct a DefaultFile instance using this method:
+
+```cpp
+DefaultFile* GetDefaultFileFromBuffer(const char* path, void* buffer, uint64_t size);
+// This will create a new DefaultFile instance with the data and path and size.
+// NOTE: The Buffer will only be referenced and NOT copied. !! PLEASE WATCH OUT !!
+//       -> The path will be copied though.
+//       -> This means that if you free it, you need to:
+//          -> Free the filename
+//          -> Free the buffer (if it's not used anywhere)
+//          -> Free the instance itself.
+```
+
+#### ZIP/Archive Files
+
+
+The classes are in the `ZipStuff` namespace, which can be found in `<libm/zips>`.
+
+##### Basic Zip File (.mbzf)
+
+They are a custom format for simple archive files.
+
+They can only store files in them and not folders.
+
+Though they can of course store more .mbzf files in them.
+
+The class can be found in `<libm/zips/basicZip.h>`.
+
+```cpp
+struct ZIPFile
+{
+    int64_t size;
+    int32_t fileCount;
+    
+    FileStuff::DefaultFile* files;
+};
+```
+
+There are also a few methods to deal with them.
+
+These are located in the inner `ZIP` namespace
+
+```cpp
+FileStuff::DefaultFile* GetFileFromFileName(ZIPFile* zip, const char* filename);
+//
+
+ZIPFile* GetZIPFromDefaultFile(FileStuff::DefaultFile* file);
+//
+
+ZIPFile* GetZIPFromBuffer(void* buffer, uint64_t size);
+//
+```
+
+#### Images
+
+Here are classes surrounding image types and formats.
+
+They are in the `ImageStuff` namespace, which is located in `<libm/images>`.
+
+
+##### Bitmap Image File (.mbif)
+
+This class is responsible for parsing Image Files.
+
+Currently it can deal with .mbif files, which are a custom image format.
+
+I plan on adding support for .bmp files soon-ish.
+
+The class can be found in `<libm/images/bitmapImage.h>`.
+
+
+The struct looks like this:
+```cpp
+struct BitmapImage
+{
+    int32_t width, height, xOff, yOff;
+    int64_t size;
+    void* imageBuffer;
+};
+```
+
+There are two main methods:
+```
+BitmapImage* ConvertBufferToBitmapImage(char* buffer, uint64_t size);
+//
+
+BitmapImage* ConvertFileToBitmapImage(FileStuff::DefaultFile* file);
+//
+```
+
+
 
 ### Other Classes
 There are also other special classes.
@@ -1471,6 +1615,8 @@ template <typename T> class Lockable
     // Returns if the item is Locked
 };
 ```
+
+
 
 ## Sound
 There is no Sound-API for MaslOS2 yet.
