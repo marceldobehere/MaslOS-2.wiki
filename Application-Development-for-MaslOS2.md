@@ -1025,6 +1025,92 @@ int programSetPriority(int priority);
 
 
 ## Window Stuff
+Using windows in MaslOS2 is actually very straight forward.
+
+Most of the functions you will be using are located in `<libm/wmStuff/wmStuff.h>`.
+
+### Window Object
+
+The Window class looks like this:
+```cpp
+class Window
+{
+    const char* Title;
+    // A string representing the window title.
+    // If you want to change it, please free the data that it points to first and then set it to a malloced instance
+    // NOTE: NEVER set it to a static string like window->Title = "asdf"; !! DO NOT !!
+
+    WindowDimension Dimensions = WindowDimension();
+    // Current Window Dimensions
+    // Includes the Position and Size
+
+
+    // A bunch of properties you can read and set
+    bool ShowTitleBar;
+    bool ShowBorder;
+    bool Hidden;
+    bool Moveable;
+    bool Resizeable;
+    bool Closeable;
+
+    // Status properties
+    bool IsActive; 
+    // will be set from the outside normally
+    // Active means that the window is currently selected in the desktop. (Normally will glow bright green)
+
+    bool IsFrozen; 
+    // should be set from the inside if the window is frozen, currently being ignored.
+
+
+    // Colors
+    uint32_t DefaultBorderColor;
+    uint32_t SelectedBorderColor;
+    uint32_t DefaultTitleColor;
+    uint32_t SelectedTitleColor;
+    uint32_t DefaultTitleBackgroundColor;
+    uint32_t DefaultBackgroundColor;
+
+    uint32_t CurrentBorderColor;
+    uint32_t CurrentTitleColor;
+    uint32_t CurrentTitleBackgroundColor;
+
+
+    // Window ID and Process ID
+    uint64_t ID;
+    uint64_t PID;
+
+
+    void UpdateCheck();
+    // Check for updates
+    // Is used internally by the GUI-Framework
+
+    void Free();
+    // Will free all data in the struct
+    // NOTE: Will NOT free the instance itself
+};
+```
+
+### Functions to do things with windows
+
+```cpp
+void initWindowManagerStuff();
+
+Window* getPartialWindow(uint64_t id);
+void updateWindow(Window* window);
+void setWindow(Window* window);
+void setWindow(uint64_t id, Window* window);
+Window* requestWindow(uint64_t id);
+Window* requestWindow();
+void deleteWindow(Window* window);
+void deleteWindow(uint64_t id);
+
+bool SendWindowFrameBufferUpdate(Window* window, int x1, int y1, int x2, int y2);
+bool SendWindowFrameBufferUpdate(Window* window);
+
+bool CheckForWindowClosed(Window* window);
+```
+
+
 
 ## Basic Rendering
 
