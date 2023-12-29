@@ -209,31 +209,70 @@ enum ComponentType : uint8_t
 
 ### Rectangle Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/rectangle/rectangleComponent.h>`.
 
 It looks like this:
 ```cpp
+class RectangleComponent
+{
+    uint32_t fillColor;
+    uint32_t oldFillColor;
 
+    RectangleComponent(uint32_t fillColor, ComponentSize size, BaseComponent* parent);
+};
 ```
 
 
 ### Box Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/box/boxComponent.h>`.
 
 It looks like this:
 ```cpp
+class BoxComponent
+{
+    uint32_t backgroundColor = 0;
+    List<BaseComponent*>* children;
+    List<Field>* childrenFields;
+    List<bool>* childrenHidden;
 
+    BoxComponent(BaseComponent* parent, ComponentSize size, uint32_t bgCol);
+};
 ```
 
 
 ### Button Component
 
-The class can is located in `<libm/gui/guiStuff/components/>`.
+The class can is located in `<libm/gui/guiStuff/components/button/buttonComponent.h>`.
 
 It looks like this:
 ```cpp
+class ButtonComponent
+{
+    BoxComponent* actualButtonStuff;
+    TextComponent* textComp;
+    RectangleComponent* rectComp;
+    
+    uint32_t textColDef;
+    uint32_t textColHover;
+    uint32_t textColClick;
+    
+    uint32_t bgColDef;
+    uint32_t bgColHover; 
+    uint32_t bgColClick;
 
+    bool stickToDefaultColor = false;
+    bool mouseHover = false;
+    bool mouseClick = false;
+
+    void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
+    void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
+
+    void* OnMouseClickHelp;
+    void (*OnMouseClickedCallBack)(void*, BaseComponent*, MouseClickEventInfo);
+
+    ButtonComponent(const char* text, uint32_t textColDef, uint32_t textColHover, uint32_t textColClick, uint32_t bgColDef, uint32_t bgColHover, 
+};
 ```
 
 
