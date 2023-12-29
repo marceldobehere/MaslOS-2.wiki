@@ -154,7 +154,7 @@ void* _Realloc(void* addr, int64_t size);
 // All data from the malloc will be transferred over.
 ```
 All the functions are actually macros. You should use them like normal functions though.
-The reason being debug stuff connected to debugging memory leaks.
+The reason being extra debug information being sent to the functions, to help with debugging memory leaks.
 
 
 An example for memory allocation is:
