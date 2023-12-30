@@ -431,7 +431,7 @@ struct StdioInst
 
 
 ### Stdio as the child process
-Most applications will use stdio as the child process, since they will be called.
+Most applications will use stdio as the child process, since they will be launched from somewhere else.
 
 
 ```cpp
@@ -746,7 +746,7 @@ void programWaitMsg();
 // Will halt the program until it receives any message.
 ```
 
-An example of how some message sending code:
+An example of some message sending code:
 ```cpp
 const char* str = "Hello from a test program!";
 int size = StrLen(str) + 1; // so we also send the '\0'.
@@ -1146,9 +1146,9 @@ struct FolderInfo
 
 
 
-There are a few extra methods to do things with paths
+There are a few extra methods to do things with paths.
 
-they are located in the `FS_EXTRA` namespace which can be found in `<libm/fsStuff/extra/fsExtra.h>`.
+They are located in the `FS_EXTRA` namespace which can be found in `<libm/fsStuff/extra/fsExtra.h>`.
 
 NOTE: They return a new instance, which you will need to free after use!
 
