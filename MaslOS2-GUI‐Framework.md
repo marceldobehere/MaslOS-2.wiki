@@ -153,7 +153,7 @@ The Gui Instance comes with 2 methods:
 
 ```cpp
 void Update();
-// Will just process the packets/updates received from the desktop.
+// This will just process the packets/updates received from the desktop.
 // This includes:
 //  - Keyboard Inputs
 //  - Mouse Inputs
@@ -354,30 +354,37 @@ If it has been set, it will get the component and let it handle the event.
 class GuiInstance
 {
     GuiComponentStuff::ScreenComponent* screen;
-    //
-
-    List<GuiComponentStuff::BaseComponent*>* allComponents;
-    //
+    // The main screen component connected to the gui instance.
 
     MouseState mouseState;
-    //
+    // The current mouse state.
+    // Should not be modified!
 
 
     GuiInstance(Window* window);
-    //
+    // Creates a new instance connected to a window.
 
     void Init();
-    //
+    // Will properly initialize the gui instance.
+    // NOTE: You NEED to call this function to set it up properly!
+    // This a remainder from MaslOS where windows and gui instances were connected both ways.
 
     void Free();
-    //
+    // Will free all the data and components created.
+    // Note: You will need to free the instance itself too though!
 
-
-    void Render(bool update);
-    //
 
     void Update();
-    //
+    // This will just process the packets/updates received from the desktop.
+    // This includes:
+    //  - Keyboard Inputs
+    //  - Mouse Inputs
+    //  - Window Updates (Moved, Resized, Activated, Closed, etc)
+
+    void Render(bool update);
+    // This will go through each component, check for changes and then render them.
+    // This will also send those updates to the desktop.
+    // NOTE: If you already call the `Update` function, you can set update to false.
 
 
     bool CreateComponentWithId(int64_t id, GuiComponentStuff::ComponentType type);
