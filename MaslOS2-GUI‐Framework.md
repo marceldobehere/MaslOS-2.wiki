@@ -636,7 +636,13 @@ class RectangleComponent
 
 ### Box Component
 
-A box component
+A box component is a simple container object that holds other components in no particular way.
+
+Each components position will be relative to the box components position.
+
+Content out of bounds will not be displayed.
+
+A box component also has a background color.
 
 The class is located in `<libm/gui/guiStuff/components/box/boxComponent.h>`.
 
@@ -646,8 +652,6 @@ class BoxComponent
 {
     uint32_t backgroundColor = 0;
     List<BaseComponent*>* children;
-    List<Field>* childrenFields;
-    List<bool>* childrenHidden;
 
     BoxComponent(BaseComponent* parent, ComponentSize size, uint32_t bgCol);
 };
@@ -656,33 +660,54 @@ class BoxComponent
 
 ### Button Component
 
+A Button component is a component made up of several other components.
+
+Its actually component which uses a box component internally which has a text and a rectangle component.
+
+
+
 The class is located in `<libm/gui/guiStuff/components/button/buttonComponent.h>`.
 
 It looks like this:
 ```cpp
 class ButtonComponent
 {
+    // Internal components
     BoxComponent* actualButtonStuff;
     TextComponent* textComp;
     RectangleComponent* rectComp;
     
+
+    // Text Foreground Color
     uint32_t textColDef;
     uint32_t textColHover;
     uint32_t textColClick;
     
+
+    // Text Background Color
     uint32_t bgColDef;
     uint32_t bgColHover; 
     uint32_t bgColClick;
 
+    // Properties
     bool stickToDefaultColor = false;
     bool mouseHover = false;
     bool mouseClick = false;
 
+
+    // Generic Function callbacks for when the button is clicked. (These are recommended to use)
     void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
     void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
+  
 
-    void* OnMouseClickHelp;
-    void (*OnMouseClickedCallBack)(void*, BaseComponent*, MouseClickEventInfo);
+    // Specialized Function callbacks for when the button is clicked.
+    // These are remains from MaslOS, where they were used along with subinstances.
+    // NOTE: Please do not use these callbacks anymore. I will try to refactor and remove them from the codebase soon.
+    void* OnMouseClickHelp; 
+    // This is a pointer to an instance
+    void (*OnMouseClickedCallBack)(void*, BaseComponent*, MouseClickEventInfo); 
+    // This is a pointer to a member function with 2 arguments. (You would set the `OnMouseClickHelp` to the instance.
+    // Or a normal function with 3 arguments.
 
     ButtonComponent(const char* text, uint32_t textColDef, uint32_t textColHover, uint32_t textColClick, uint32_t bgColDef, uint32_t bgColHover, 
 };
