@@ -902,16 +902,23 @@ It looks like this:
 ```cpp
 class ScreenComponent
 {
-    public:
-    BaseComponent* selectedComponent = NULL;
     Window* window;
-    List<BaseComponent*>* children;
-    uint32_t backgroundColor = 0;
-    BaseComponent* tempSelectedComponent = NULL;
-    List<Field>* finalUpdatedFields;
-    List<Field>* childrenFields;
-    List<bool>* childrenHidden;
+    // Window instance.
+
     GuiInstance* guiInstance;
+    // Gui Instance.
+
+    List<BaseComponent*>* children;
+    // All children of the screen component
+
+    uint32_t backgroundColor = 0;
+    // The background color.
+
+
+    // Selected and TempSelected components
+    // For more info take a look at https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#selectedcomponent-and-tempselected-component
+    BaseComponent* tempSelectedComponent;
+    BaseComponent* selectedComponent;
 };
 ```
 
