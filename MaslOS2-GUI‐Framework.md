@@ -18,6 +18,14 @@ For GUI Framework dev important classes are:
 
 Please also take a closer look at [important functions related to windows](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#functions-to-do-things-with-windows) if you have not.
 
+### Color
+
+All colors are 32 bit ARGB colors.
+
+There is a color struct with some premade colors which you can find in `<libm/rendering/Cols.h>`.
+
+NOTE: The GUI System supports basic transparency, with either full transparency or no transparency depending on the alpha channel.
+
 ### Components
 
 Components all derive from a [Base Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#base-component) class.
@@ -627,6 +635,8 @@ class RectangleComponent
 
 
 ### Box Component
+
+A box component
 
 The class is located in `<libm/gui/guiStuff/components/box/boxComponent.h>`.
 
