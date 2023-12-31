@@ -80,6 +80,7 @@ In contrast to most libm classes, components don't have a `Free` function, but r
 The important difference is that `Destroy` also deletes the instance itself!
 
 
+You can delete a component in two ways:
 
 #### Deleting a component manually
 
