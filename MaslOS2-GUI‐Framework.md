@@ -513,6 +513,7 @@ class BaseComponent
     bool hidden;
     int64_t id;
 
+
     // Function Pointers, which can be overridden from the outside too
     void (*RenderFunc)(void* bruh, Field);
     void (*CheckUpdatesFunc)(void* bruh);
@@ -523,6 +524,7 @@ class BaseComponent
     bool (*SetAttributeFunc)(void* bruh, int32_t, uint64_t);
     uint64_t (*GetAttributeFunc)(void* bruh, int32_t);
     int (*GetAttributeSizeFunc)(void* bruh, int32_t);
+
 
     // The actual functions
     ComponentSize GetActualComponentSize();
@@ -664,7 +666,7 @@ A Button component is a component made up of several other components.
 
 Its actually component which uses a box component internally which has a text and a rectangle component.
 
-
+NOTE: To get or set the text, you need to access the internal text component!
 
 The class is located in `<libm/gui/guiStuff/components/button/buttonComponent.h>`.
 
@@ -700,14 +702,14 @@ class ButtonComponent
     void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
   
 
-    // Specialized Function callbacks for when the button is clicked.
+    // Specialized Function callback for when the button is clicked.
     // These are remains from MaslOS, where they were used along with subinstances.
     // NOTE: Please do not use these callbacks anymore. I will try to refactor and remove them from the codebase soon.
     void* OnMouseClickHelp; 
-    // This is a pointer to an instance
+    // This is a pointer to an instance (can be set to NULL if you are using a static func)
     void (*OnMouseClickedCallBack)(void*, BaseComponent*, MouseClickEventInfo); 
     // This is a pointer to a member function with 2 arguments. (You would set the `OnMouseClickHelp` to the instance.
-    // Or a normal function with 3 arguments.
+    // Or a normal function with 3 arguments. (where you can ignore the first arg)
 
     ButtonComponent(const char* text, uint32_t textColDef, uint32_t textColHover, uint32_t textColClick, uint32_t bgColDef, uint32_t bgColHover, 
 };
@@ -717,33 +719,30 @@ class ButtonComponent
 
 #### (Simple) Text Component
 
+A very simple text component that displays text.
+
+
 The class is located in `<libm/gui/guiStuff/components/text/textComponent.h>`.
 
 It looks like this:
 ```cpp
 class TextComponent
 {
+    // Colors
     uint32_t bgColor;
     uint32_t fgColor;
-    uint32_t bgColorOld;
-    uint32_t fgColorOld;
+
     const char* text;
-    const char* oldText;
+    // The actual text.
+
     bool center = false;
-    bool oldCenter = false;
+    // Defines if the text should be centered.
+
     bool useFixedSize = false;
+    // Defines if the text component should use the fixed size or should scale according to the text content.
+
 
     TextComponent(BaseComponent* parent, uint32_t bgColor, uint32_t fgColor, const char* text, Position position);
-    void MouseClicked(MouseClickEventInfo info);
-    void KeyHit(KeyHitEventInfo info);
-    void Render(Field field);
-    void CheckUpdates();
-    void Destroy(bool destroyChildren, void (*callBackFunc)(BaseComponent* comp));
-    ComponentSize GetActualComponentSize();
-
-    bool SetAttribute(int32_t type, uint64_t val);
-    uint64_t GetAttribute(int32_t type);
-    int GetAttributeSize(int32_t type);
 };
 ```
 
@@ -789,7 +788,15 @@ class AdvancedTextComponent
 ```
 
 
-#### Textfield Component
+### Textfield Component
+
+This is a component where users can input text into.
+
+Internally it uses a box component with a simple text component and a rectangle component. (Similar to the button component)
+
+Other than that it has a text foreground and background color.
+
+NOTE: To get or set the text, you need to access the internal text component!
 
 The class is located in `<libm/gui/guiStuff/components/textField/textFieldComponent.h>`.
 
@@ -797,21 +804,31 @@ It looks like this:
 ```cpp
 class TextFieldComponent
 {
+    // Internal components
     BoxComponent* actualTextFieldStuff;
     TextComponent* textComp;
     RectangleComponent* rectComp;
     
+    // Colors
     uint32_t textCol;
     uint32_t bgCol;
 
-    bool mouseHover = false;
-    bool mouseClick = false;
 
+    // A simple callback for mouse and key events.
     void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
     void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
 
+    // Specialized Function callback for when the textfield is typed into.
+    // These are remains from MaslOS, where they were used along with subinstances.
+    // NOTE: You can use these functions, because they offer a small advantage over the normal callback:
+    //       -> Mainly that you can decide if the key event should be ignored by the component 
+    //       -> by return false to ignore and yes to let it get handled.
     void* AdvancedKeyHitCallBackHelp;
+    // This is a pointer to an instance (can be set to NULL if you are using a static func)
     bool (*AdvancedKeyHitCallBack)(void* bruh, BaseComponent*, KeyHitEventInfo); // true if print
+    // This is a pointer to a member function with 2 arguments. (You would set the `AdvancedKeyHitCallBackHelp` to the instance.
+    // Or a normal function with 3 arguments. (where you can ignore the first arg)
+
 
     TextFieldComponent(uint32_t textCol, uint32_t bgCol, ComponentSize size, Position position, BaseComponent* parent);
 };
