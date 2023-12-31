@@ -491,7 +491,7 @@ int main(int argc, char** argv)
 
 This component should not exist in it of itself but all components derive from it.
 
-The class can is located in `<libm/gui/guiStuff/components/base/baseComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/base/baseComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -556,6 +556,8 @@ enum ComponentType : uint8_t
 
 #### Component Position
 
+This describes the position of the component.
+
 ```cpp
 struct Position
 {
@@ -575,8 +577,8 @@ struct Position
 ```
 
 #### Component Size
-Important bc it can scale!
 
+The component size describes the size of the component. It is special, because it does not just support fixed sizes, but also scaled sizes.
 
 NOTE: you can change if any side is fixed or scaled at any point and you can have one size be fixed and one be scaled.
 ```cpp
@@ -606,17 +608,19 @@ struct ComponentSize
 
 
 
-
 ### Rectangle Component
 
-The class can is located in `<libm/gui/guiStuff/components/rectangle/rectangleComponent.h>`.
+Rectangle components are very basic components.
+
+They have a color, size and position.
+
+The class is located in `<libm/gui/guiStuff/components/rectangle/rectangleComponent.h>`.
 
 It looks like this:
 ```cpp
 class RectangleComponent
 {
     uint32_t fillColor;
-    uint32_t oldFillColor;
 
     RectangleComponent(uint32_t fillColor, ComponentSize size, BaseComponent* parent);
 };
@@ -625,7 +629,7 @@ class RectangleComponent
 
 ### Box Component
 
-The class can is located in `<libm/gui/guiStuff/components/box/boxComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/box/boxComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -643,7 +647,7 @@ class BoxComponent
 
 ### Button Component
 
-The class can is located in `<libm/gui/guiStuff/components/button/buttonComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/button/buttonComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -678,7 +682,7 @@ class ButtonComponent
 
 ### Text Component
 
-The class can is located in `<libm/gui/guiStuff/components/text/textComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/text/textComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -710,7 +714,7 @@ class TextComponent
 
 ### Advanced Text Component
 
-The class can is located in `<libm/gui/guiStuff/components/advancedText/advancedTextComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/advancedText/advancedTextComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -752,7 +756,7 @@ class AdvancedTextComponent
 
 ### Textfield Component
 
-The class can is located in `<libm/gui/guiStuff/components/textField/textFieldComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/textField/textFieldComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -781,7 +785,7 @@ class TextFieldComponent
 
 ### Image Rectangle Component
 
-The class can is located in `<libm/gui/guiStuff/components/imageRect/imageRectangleComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/imageRect/imageRectangleComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -801,7 +805,7 @@ class ImageRectangleComponent
 
 ### Canvas Component
 
-The class can is located in `<libm/gui/guiStuff/components/canvas/canvasComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/canvas/canvasComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -839,7 +843,7 @@ class CanvasComponent
 
 ### Screen Component
 
-The class can is located in `<libm/gui/guiStuff/components/screenComponent/screenComponent.h>`.
+The class is located in `<libm/gui/guiStuff/components/screenComponent/screenComponent.h>`.
 
 It looks like this:
 ```cpp
@@ -861,7 +865,7 @@ class ScreenComponent
 
 ## Component Renderer
 
-The class can is located in `<libm/gui/guiStuff/componentRenderer.h>`.
+The class is located in `<libm/gui/guiStuff/componentRenderer.h>`.
 
 It looks like this:
 ```cpp
