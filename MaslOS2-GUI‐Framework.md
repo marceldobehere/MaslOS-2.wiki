@@ -918,6 +918,10 @@ class ScreenComponent
 
 ## Component Renderer
 
+The component renderer is used internally by the components to render things.
+
+Under normal circumstances you should not need it.
+
 The class is located in `<libm/gui/guiStuff/componentRenderer.h>`.
 
 It looks like this:
@@ -925,22 +929,58 @@ It looks like this:
 class ComponentRenderer
 {
     ComponentFramebuffer* componentFrameBuffer;
+    // The framebuffer that the renderer uses and the component displays.
+
     uint32_t bgCol = 0;
+    // the background color.
+
     PSF1_FONT* font;
+    // The psf1 it uses to render.
 
 
     ComponentRenderer(ComponentSize size);
-    void Resize(ComponentSize size, bool paint);
-    void Render(Position componentPosition, Field field, ComponentFramebuffer* to);
-    void Fill(uint32_t col);
-    void Fill(uint32_t col, Field field);
-
-    Position PrintString(char chr, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent);
-    Position PrintString(const char *chrs, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent, bool center);
-    Position PrintString(char chr, Position pos, uint32_t fgCol);
-    Position PrintString(const char *chrs, Position pos, uint32_t fgCol);
+    // Constructs a component renderer with a size and a framebuffer.
 
     void Free();
+    // Frees the renderer, framebuffer, etc.
+    // NOTE: You still need to free the instance itself!
+
+
+    void Resize(ComponentSize size, bool paint);
+    // Resizes the framebuffer.
+    // If `paint` is true, it will actually paint the old buffer into the newly sized one.
+
+    void Fill(uint32_t col);
+    // Will fill the whole framebuffer with one color.
+
+    void Fill(uint32_t col, Field field);
+    // Will fill a specifief field of a component with one color.
+
+
+    Position PrintString(char chr, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent);
+    // Will print a char at a specified position.
+    // It will have a foreground color and a background color 
+    // Or only a foreground color and it will ignore the background color if `transparent` is true.
+    // It will also return the position you would draw the next character at.
+
+    Position PrintString(char chr, Position pos, uint32_t fgCol);
+    // Will print a char at a specified position.
+    // It will only have a foreground color.
+    // It will also return the position you would draw the next character at.
+
+
+    Position PrintString(const char *chrs, Position pos, uint32_t fgCol, uint32_t bgCol, bool transparent, bool center);
+    // Will print a string with a foreground color and maybe a background color (see function above) at a specified position.
+    // If center is set, it will try to center the text.
+    // It will also return the position you would draw the next character at.
+
+    Position PrintString(const char *chrs, Position pos, uint32_t fgCol);
+    // Will print a string with a foreground color and maybe a background color (see function above) at a specified position.
+    // It will also return the position you would draw the next character at.
+
+
+    void Render(Position componentPosition, Field field, ComponentFramebuffer* to);
+    // Will render a field of this component framebuffer into another one starting at some position.
 };
 ```
 
