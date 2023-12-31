@@ -37,8 +37,24 @@ Button Components create Subcomponents.
 
 You can create a component in two ways:
 
-#### Creating a component using the GUI Instance
+#### Creating a component manually 
 
+An Example would be:
+```cpp
+// Create the component
+TextComponent* txt = new TextComponent(
+    gui->screen, // parent
+    Colors.black, // background color
+    Colors.white, // foreground color
+    "Hello!\nThis is an amazing test.", // text, which has several lines
+    Position(200, 90) // a position
+);
+
+// Add the component to the main screen
+gui->screen->children->Add(txt);
+```
+
+#### Creating a component using the GUI Instance (recommended)
 
 An Example would be:
 ```cpp
@@ -56,24 +72,6 @@ button->size.FixedY = 20;
 // Set the text
 _Free(button->textComp->text);
 button->textComp->text = StrCopy("Click me");
-```
-
-#### Creating a component using the component class itself
-
-
-An Example would be:
-```cpp
-// Create the component
-TextComponent* txt = new TextComponent(
-    gui->screen, // parent
-    Colors.black, // background color
-    Colors.white, // foreground color
-    "Hello!\nThis is an amazing test.", // text, which has several lines
-    Position(200, 90) // a position
-);
-
-// Add the component to the main screen
-gui->screen->children->Add(txt);
 ```
 
 ### Deleting Components
@@ -111,7 +109,7 @@ gui->screen->children->Add(txt);
 txt->Destroy(true, NULL);
 ```
 
-#### Deleting a component using the GUI Instance
+#### Deleting a component using the GUI Instance (recommended)
 
 Alternative you can also delete components from the GUI Instance using the ID.
 
