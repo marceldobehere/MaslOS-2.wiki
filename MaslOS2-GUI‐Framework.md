@@ -18,7 +18,7 @@ For GUI Framework dev important classes are:
 
 Please also take a closer look at [important functions related to windows](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#functions-to-do-things-with-windows) if you have not.
 
-### Components and how to create/add them
+### Components
 
 Components all derive from a [Base Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#base-component) class.
 All Components have Base Attributes and Specific Attributes.
@@ -34,6 +34,8 @@ Button Components create Subcomponents.
 * The inner rectangle component will have the id of `123401`.
 * The inner text component will have the id of `123402`.
 * When creating buttons, you should update the Subcomponent ids.
+
+### Creating Components
 
 You can create a component in two ways:
 
