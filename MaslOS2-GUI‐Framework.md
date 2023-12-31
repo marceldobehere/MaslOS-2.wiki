@@ -323,6 +323,30 @@ Be careful as some components like the screen component will pass their event do
 
 Overwriting these components will cause them to not do that anymore.
 
+### SelectedComponent and TempSelected Component
+
+The [Screen Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#screen-component) has two special variables:
+* `selectedComponent`
+* `tempSelectedComponent`
+
+#### Temp Selected Component
+Each frame, this variable will get set to NULL.
+
+If any component feels that it is selected (mouse is hovering over it, some variable set, etc), it can set the screens `tempSelectedComponent` to itself.
+
+This will be needed to determine the Selected Component.
+
+Only a interactable components require this feature. (An Example would be the button and canvas components)
+
+#### Selected Component
+
+Once the GUI receives a click event, it will send that to the active screen.
+
+The screen will look at the `tempSelectedComponent` variable and see if it has been set to anything.
+
+If it has been set, it will get the component and let it handle the event.
+
+
 
 ## The GUI Instance
 
