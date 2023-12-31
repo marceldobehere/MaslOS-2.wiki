@@ -713,8 +713,9 @@ class ButtonComponent
 };
 ```
 
+### Text Components
 
-### Text Component
+#### (Simple) Text Component
 
 The class is located in `<libm/gui/guiStuff/components/text/textComponent.h>`.
 
@@ -746,7 +747,7 @@ class TextComponent
 };
 ```
 
-### Advanced Text Component
+#### Advanced Text Component
 
 The class is located in `<libm/gui/guiStuff/components/advancedText/advancedTextComponent.h>`.
 
@@ -788,7 +789,7 @@ class AdvancedTextComponent
 ```
 
 
-### Textfield Component
+#### Textfield Component
 
 The class is located in `<libm/gui/guiStuff/components/textField/textFieldComponent.h>`.
 
