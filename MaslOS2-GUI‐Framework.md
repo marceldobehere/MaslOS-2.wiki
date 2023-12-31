@@ -388,38 +388,37 @@ class GuiInstance
 
 
     bool CreateComponentWithId(int64_t id, GuiComponentStuff::ComponentType type);
-    //
+    // This will create a new component given an id and type.
+    // NOTE: This will use the screen component as the parent.
 
     bool CreateComponentWithIdAndParent(int64_t id, GuiComponentStuff::ComponentType type, int64_t parentId);
-    //
+    // This will create a new component given an id, type and a parent.
 
     bool DeleteComponentWithId(int64_t id, bool destroyChildren);
-    //
+    // This will delete a component with an id. (This means completely free it and the instance connected to it)
 
 
     GuiComponentStuff::BaseComponent* GetComponentFromId(uint64_t id);
-    //
+    // This will attempt to get a component given its id.
 
     GuiComponentStuff::BaseComponent* GetChildFromComponentWithId(uint64_t id, int index);
-    //
+    // This will attempt to get the nth child from any container component. (Screen, Box, Button, Textfield, etc.)
+    // NOTE: Some container components like button actually have one child component which itself is a box component!
 
 
     int GetIndexOfChildFromComponentWithId(uint64_t id, uint64_t childId);
-    //
+    // This will get the index of a child in a container component and return it or -1.
 
     bool RemoveChildFromComponentWithId(uint64_t id, int index);
-    //
+    // This will attempt to remove a child from a specific component using the index.
+    // NOTE: Please just use the `DeleteComponentWithId` function instead!
 
-
-    bool SetActiveScreenFromId(int64_t id);
-    //
+    bool ComponentRemoveChild(int64_t id, int64_t childId);
+    // This essentially combines `GetIndexOfChildFromComponentWithId` and `RemoveChildFromComponentWithId` into one function.
 
 
     bool ComponentAddChild(int64_t id, GuiComponentStuff::BaseComponent* childComp);
-    //
-
-    bool ComponentRemoveChild(int64_t id, int64_t childId);
-    //
+    // This will attempt to add a child to a container component.
 };
 ```
 
