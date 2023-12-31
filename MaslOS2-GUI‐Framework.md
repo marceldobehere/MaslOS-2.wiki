@@ -80,10 +80,75 @@ The important difference is that Destroy also deletes the instance itself!
 
 ### The Render Loop
 
-## Creating your first GUI program
-
-
 ## The Gui Instance
+
+```cpp
+class GuiInstance
+{
+    GuiComponentStuff::ScreenComponent* screen;
+    List<GuiComponentStuff::BaseComponent*>* allComponents;
+
+    MouseState mouseState;
+
+    GuiInstance(Window* window);
+    void Init();
+
+    void Free();
+
+    void Render(bool update);
+    void Update();
+
+
+    GuiComponentStuff::BaseComponent* GetComponentFromId(uint64_t id);
+    GuiComponentStuff::BaseComponent* GetChildFromComponentWithId(uint64_t id, int index);
+    int GetIndexOfChildFromComponentWithId(uint64_t id, uint64_t childId);
+    bool RemoveChildFromComponentWithId(uint64_t id, int index);
+
+    bool DeleteComponentWithId(int64_t id, bool destroyChildren);
+    bool CreateComponentWithId(int64_t id, GuiComponentStuff::ComponentType type);
+    bool CreateComponentWithIdAndParent(int64_t id, GuiComponentStuff::ComponentType type, int64_t parentId);
+    
+    bool SetBaseComponentAttribute(int64_t id, GuiInstanceBaseAttributeType type, uint64_t val);
+    bool SetSpecificComponentAttribute(int64_t id, int32_t type, uint64_t val);
+
+
+
+    uint64_t GetBaseComponentAttribute(int64_t id, GuiInstanceBaseAttributeType type);
+    uint64_t GetSpecificComponentAttribute(int64_t id, int32_t type);
+    int GetSpecificComponentAttributeSize(int64_t id, int32_t type);
+
+    bool SetActiveScreenFromId(int64_t id);
+
+    bool ComponentAddChild(int64_t id, GuiComponentStuff::BaseComponent* childComp);
+    bool ComponentRemoveChild(int64_t id, int64_t childId);
+};
+```
+
+
+```cpp
+enum class GuiInstanceBaseAttributeType : int32_t
+{   
+    POSITION_X = 10,
+    POSITION_Y = 11,
+
+    SIZE_FIXED_X = 20,
+    SIZE_FIXED_Y = 21,
+    SIZE_SCALED_X = 22,
+    SIZE_SCALED_Y = 23,
+    SIZE_IS_FIXED_X = 24,
+    SIZE_IS_FIXED_Y = 25,
+
+    ACTUAL_SIZE_X = 30,
+    ACTUAL_SIZE_Y = 31,
+
+    ID = 40, 
+    PARENT_ID = 41,
+    IS_HIDDEN = 42,
+};
+```
+
+
+## Creating your first GUI program
 You can learn how to create a simple program [here](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#creating-your-first-program).
 
 Here is the code for a simple GUI program:
