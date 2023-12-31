@@ -8,9 +8,9 @@ For now the best way would be just to look at some GUI programs that are [alread
 
 ### Important Classes
 For GUI Framework dev important classes are:
-* Window
-* GuiInstance
-* The component classes
+* The [Window](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#window-object) class
+* The [GuiInstance](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#the-gui-instance) class
+* The [Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#components) classes
 
 ### Components and how to create/add them
 
