@@ -16,6 +16,8 @@ For GUI Framework dev important classes are:
 * The [GuiInstance](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#the-gui-instance) class
 * The [Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#components) classes
 
+Please also take a closer look at [important functions related to windows](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2#functions-to-do-things-with-windows) if you have not.
+
 ### Components and how to create/add them
 
 Components all derive from a [Base Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#base-component) class.
@@ -142,7 +144,58 @@ gui->DeleteComponentWithId(123456, true);
 ```
 
 
-### The Render Loop
+### The Render-Loop
+
+All Windows with a GUI will need to process events and display things and changes, which is why you will need a Render-Loop of some sorts.
+
+The Gui Instance comes with 2 methods:
+
+
+```cpp
+void Update();
+// Will just process the packets/updates received from the desktop.
+// This includes:
+//  - Keyboard Inputs
+//  - Mouse Inputs
+//  - Window Updates (Moved, Resized, Activated, Closed, etc)
+
+void Render(bool update);
+// This will go through each component, check for changes and then render them.
+// This will also send those updates to the desktop.
+// NOTE: If you already call the `Update` function, you can set update to false.
+```
+
+You can have two kinds of Render-Loops:
+
+#### Render-Loop with no manual updates
+
+This is useful if your application has barely any changes and uses events to do things.
+
+```cpp
+while (!CheckForWindowClosed(window))
+{
+    gui->Render(true);
+
+    programWaitMsg();
+}
+```
+
+#### Render-Loop with manual updates
+
+This is useful if you have things you might need to update/move every frame.
+
+```cpp
+while (!CheckForWindowClosed(window))
+{
+    guiInstance->Update();
+    UpdateSizes(); // External method
+    HandleFrame(); // External method
+    guiInstance->Render(false);
+
+    programWaitMsg();
+}
+```
+
 
 ### Event Handling
 
