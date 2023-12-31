@@ -14,7 +14,7 @@ For GUI Framework dev important classes are:
 
 ### Components and how to create/add them
 
-Components all derive from a Base Component class.
+Components all derive from a [Base Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#base-component) class.
 All Components have Base Attributes and Specific Attributes.
 
 NOTE: They should also have a unique ID!
@@ -279,9 +279,54 @@ enum ComponentType : uint8_t
 
 #### Component Position
 
+```cpp
+struct Position
+{
+    int x, y;
+    // Position in pixels.
+
+
+    Position(int x, int y);
+    // Position at x,y.
+
+    Position();
+    // Position at 0,0.
+
+    Position(ComponentSize fixedSize);
+    // Position taking the fixed size properties of the provided component size.
+};
+```
 
 #### Component Size
 Important bc it can scale!
+
+
+NOTE: you can change if any side is fixed or scaled at any point and you can have one size be fixed and one be scaled.
+```cpp
+struct ComponentSize
+{
+    bool IsXFixed, IsYFixed;
+    // Is The (X/Y) Size fixed or does it depend on the parent.
+
+    int FixedX, FixedY;
+    // Size in pixels.
+
+    double ScaledX, ScaledY;
+    // Size in percent of the parent size.
+    // 1.0 -> 100%, 0 -> 0%, 0.5 -> 50%.
+
+
+    ComponentSize(int x, int y);
+    // Constructor that creates a fully fixed size.
+
+    ComponentSize(double x, double y) // percent like 0.9 for 90%
+    // Constructor that creates a fully scaled size.
+
+    ComponentSize();
+    // Will create a fixed size of 0x0.
+};
+```
+
 
 
 
