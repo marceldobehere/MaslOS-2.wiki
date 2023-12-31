@@ -1,5 +1,9 @@
 Here are the most important things surrounding the GUI-Framework in MaslOS2.
 
+If you have not read the [Application Development Guide for MaslOS2](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2), please read it now.
+
+
+
 (This page is still heavily WIP)
 
 For now the best way would be just to look at some GUI programs that are [already implemented](https://github.com/marceldobehere/MaslOS-2/tree/main/programs) in MaslOS2.
