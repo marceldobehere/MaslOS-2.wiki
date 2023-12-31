@@ -137,7 +137,7 @@ button->textComp->text = StrCopy("Click me");
 
 // ...
 
-// Delete
+// Destroy
 gui->DeleteComponentWithId(123456, true);
 ```
 
