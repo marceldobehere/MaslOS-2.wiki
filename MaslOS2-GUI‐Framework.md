@@ -876,6 +876,11 @@ class ImageRectangleComponent
 
 ### Canvas Component
 
+The canvas component provides a way to draw simple lines, points, shapes and text without you having to hijack any components and while having a reasonable performance.
+
+NOTE: The canvas does not fully update after changes and only tries to update important parts. It does provide functions, where you can set the `update` variable manually. If you choose to set it to false, you will have to update it manually.
+
+
 The class is located in `<libm/gui/guiStuff/components/canvas/canvasComponent.h>`.
 
 It looks like this:
@@ -883,31 +888,59 @@ It looks like this:
 class CanvasComponent
 {
     uint32_t bgColor;
+    // The background color
+
     PSF1_FONT* font;
+    // The psf1 font it uses internally for rendering text.
+
 
     CanvasComponent(uint32_t bgColor, ComponentSize size, BaseComponent* parent);
+    // This will construct a canvas component with a given size and background color.
 
 
     void Clear();
+    // This will clear and update the entire screen
+
     void Clear(bool update);
+    // This will clear and maybe update the entire screen.
+
+
+    void DrawPixel(int x, int y, uint32_t col, bool update);
+    // This will draw a singular pixel with a color at a specific location and maybe update the pixel.
+
+    void DrawBlob(int x, int y, uint32_t col, int size);
+    // This will draw a square blob at a specified position with a given color and size.
+    // NOTE: The size starts at 0! 0 -> 1x1, 1 -> 3x3, 2 -> 5x5, ...
+
+
+    void DrawLine(int x1, int y1, int x2, int y2, uint32_t col, int size);
+    // This will draw a line from one point to another with a color and size.
+    // NOTE: The size starts at 0! 0 -> 1x1, 1 -> 3x3, 2 -> 5x5, ...
+
+
+    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);    // 
+    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside, bool update);
+
+    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside);
+    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside, bool update);
+
+
+    void DrawChar(int sX, int sY, uint32_t fg,  int size, char c);
+    void DrawChar(int sX, int sY, uint32_t fg, uint32_t bg, int size, char c);
+
+
+    void DrawText(int sX, int sY, uint32_t fg, uint32_t bg, int size, const char* text);
+    void DrawText(int sX, int sY, uint32_t col, int size, const char* text);
+
+
+    void DrawTri(int x1, int y1, int x2, int y2, int x3, int y3, uint32_t col, int size);
+
+
+    // Function to update specifc areas in the canvas
     void UpdateCanvas();
     void UpdateCanvas(int x, int y);
     void UpdateCanvas(int x, int y, int w, int h);
     void UpdateCanvas(Field field);
-    
-
-    void DrawPixel(int x, int y, uint32_t col, bool update);
-    void DrawBlob(int x, int y, uint32_t col, int size);
-    void DrawLine(int x1, int y1, int x2, int y2, uint32_t col, int size);
-    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);
-    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside);
-    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside, bool update);
-    void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside, bool update);
-    void DrawChar(int sX, int sY, uint32_t fg,  int size, char c);
-    void DrawChar(int sX, int sY, uint32_t fg, uint32_t bg, int size, char c);
-    void DrawText(int sX, int sY, uint32_t fg, uint32_t bg, int size, const char* text);
-    void DrawText(int sX, int sY, uint32_t col, int size, const char* text);
-    void DrawTri(int x1, int y1, int x2, int y2, int x3, int y3, uint32_t col, int size);
 };
 ```
 
