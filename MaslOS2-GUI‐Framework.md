@@ -702,9 +702,9 @@ class ButtonComponent
     void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
   
 
-    // Specialized Function callback for when the button is clicked.
+    // A specialized Function callback for when the button is clicked.
     // These are remains from MaslOS, where they were used along with subinstances.
-    // NOTE: Please do not use these callbacks anymore. I will try to refactor and remove them from the codebase soon.
+    // NOTE: Please do not use this callback anymore. I will try to refactor and remove it from the codebase soon.
     void* OnMouseClickHelp; 
     // This is a pointer to an instance (can be set to NULL if you are using a static func)
     void (*OnMouseClickedCallBack)(void*, BaseComponent*, MouseClickEventInfo); 
@@ -818,9 +818,10 @@ class TextFieldComponent
     void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
     void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
 
-    // Specialized Function callback for when the textfield is typed into.
-    // These are remains from MaslOS, where they were used along with subinstances.
-    // NOTE: You can use these functions, because they offer a small advantage over the normal callback:
+
+    // A specialized Function callback for when the textfield is typed into.
+    // These are remains from MaslOS, where such functions were used along with subinstances.
+    // NOTE: You can use this function, because it offers a small advantage over the normal callback:
     //       -> Mainly that you can decide if the key event should be ignored by the component 
     //       -> by return false to ignore and yes to let it get handled.
     void* AdvancedKeyHitCallBackHelp;
