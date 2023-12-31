@@ -197,6 +197,22 @@ while (!CheckForWindowClosed(window))
 ```
 
 
+### Waiting between frames.
+
+Most apps will not need to render at thousands of frames per second.
+
+Especially if the app is mostly waiting for any sort of user interaction.
+
+If that is the case you can use `programWaitMsg();` between frames to wait until any sort of interaction occurs.
+
+If your app does something in fixed time intervals, you can use `programWait(int timeMs);`.
+
+Or if it is supposed to run as fast as possible, you can use `programYield();`.
+
+Just please remember to not be too greedy with the processor time as there are other apps trying to run as well!
+
+
+
 ### Event Handling
 
 
