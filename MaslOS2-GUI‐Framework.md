@@ -75,14 +75,76 @@ gui->screen->children->Add(txt);
 ```
 
 ### Deleting Components
-In contrast to most libm classes, components don't have a Free function, but rather a Destroy function.
+In contrast to most libm classes, components don't have a `Free` function, but rather a `Destroy` function.
 
-The important difference is that Destroy also deletes the instance itself!
+The important difference is that `Destroy` also deletes the instance itself!
 
+
+
+#### Deleting a component manually
+
+The function looks like this:
+```cpp
+bool Destroy(bool destroyChildren, void (*callBackFunc)(BaseComponent* comp));
+```
+
+Here is an example of creating and deleting a component:
+```cpp
+// Create the component
+TextComponent* txt = new TextComponent(
+    gui->screen, // parent
+    Colors.black, // background color
+    Colors.white, // foreground color
+    "Hello!\nThis is an amazing test.", // text, which has several lines
+    Position(200, 90) // a position
+);
+
+// Add the component to the main screen
+gui->screen->children->Add(txt);
+
+// ...
+
+// Destroy
+txt->Destroy(true, NULL);
+```
+
+#### Deleting a component using the GUI Instance
+
+Alternative you can also delete components from the GUI Instance using the ID.
+
+There the function looks similar:
+```cpp
+bool GuiInstance::DeleteComponentWithId(int64_t id, bool destroyChildren);
+```
+
+Here is an example of creating and deleting a component:
+```cpp
+// Create the component
+// NOTE: You will need to give it a unique ID!
+gui->CreateComponentWithId(123456, ComponentType::BUTTON);
+ButtonComponent* button = (ButtonComponent*)gui->GetComponentFromId(123456);
+
+// Set the position and size
+button->position.x = 52;
+button->position.y = 0;
+button->size.FixedX = 50;
+button->size.FixedY = 20;
+
+// Set the text
+_Free(button->textComp->text);
+button->textComp->text = StrCopy("Click me");
+
+// ...
+
+// Delete
+gui->DeleteComponentWithId(coolId, true);
+```
+
+
+### The Render Loop
 
 ### Event Handling
 
-### The Render Loop
 
 ## The Gui Instance
 
