@@ -838,20 +838,38 @@ class TextFieldComponent
 
 ### Image Rectangle Component
 
+The Image rectangle is like a rectangle that holds an image.
+
+NOTE: The image will be stretched to fit into the rectangle. 
+
+You can get the actual image size by looking into the `image` variable.
+
 The class is located in `<libm/gui/guiStuff/components/imageRect/imageRectangleComponent.h>`.
 
 It looks like this:
 ```cpp
 class ImageRectangleComponent
 {
-    const char* imagePath = "";
-    const char* oldPath = "";
-    ImageStuff::BitmapImage* image = NULL;
+    const char* imagePath;
+    // This holds the absolute path to the image file.
+    // NOTE: This currently only supports MBIF images!
+
+    ImageStuff::BitmapImage* image;
+    // This is the BitmapImage instance used internally by the component.
+    // Note: You should not edit this, but you CAN use it to get the size.
+    //       -> The instance can be NULL!
+
     
     void RenderImg();
+    // Will Render the image to the component framebuffer.
+
     void GetImageFromPath(const char* path);
+    // This will attempt to load image from a given path.
+
 
     ImageRectangleComponent(const char* path, ComponentSize size, BaseComponent* parent);
+    // This constructs an image component with a path, size and parent.
+    // NOTE: The path will be copied and you need to provide a const string or free your dynamic string after use!
 };
 ```
 
@@ -895,6 +913,10 @@ class CanvasComponent
 
 
 ### Screen Component
+
+The screen component is like the scene, which holds all currently relevant components.
+
+It stands between the gui instance and all other components.
 
 The class is located in `<libm/gui/guiStuff/components/screenComponent/screenComponent.h>`.
 
