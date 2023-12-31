@@ -918,22 +918,36 @@ class CanvasComponent
     // NOTE: The size starts at 0! 0 -> 1x1, 1 -> 3x3, 2 -> 5x5, ...
 
 
-    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);    // 
+    void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);
+    // 
+
     void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside, bool update);
+    // 
+
 
     void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside);
+    // 
+
     void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside, bool update);
+    // 
 
 
     void DrawChar(int sX, int sY, uint32_t fg,  int size, char c);
+    // 
+
     void DrawChar(int sX, int sY, uint32_t fg, uint32_t bg, int size, char c);
+    // 
 
 
     void DrawText(int sX, int sY, uint32_t fg, uint32_t bg, int size, const char* text);
+    // 
+
     void DrawText(int sX, int sY, uint32_t col, int size, const char* text);
+    // 
 
 
     void DrawTri(int x1, int y1, int x2, int y2, int x3, int y3, uint32_t col, int size);
+    // 
 
 
     // Function to update specifc areas in the canvas
