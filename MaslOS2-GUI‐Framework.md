@@ -214,7 +214,114 @@ Just please remember to not be too greedy with the processor time as there are o
 
 
 ### Event Handling
-Yes
+All components can receive events. 
+
+Mainly these are Mouse and KeyHit events.
+
+They look like this:
+```cpp
+void BaseComponent::MouseClicked(MouseClickEventInfo info);
+// The Function that handles the Mouse event.
+
+struct MouseClickEventInfo
+{   
+    Position MousePosition;
+    // Position of the mouse relative to the window.
+
+    bool LeftClickPressed;
+    bool RightClickPressed;
+    bool MiddleClickPressed;
+};
+```
+
+```cpp
+void BaseComponent::KeyHit(KeyHitEventInfo info);
+// The Function that handles the key event.
+
+struct KeyHitEventInfo
+{
+    uint8_t Scancode;
+    // PS-2 Scancode.
+
+    char Chr;
+    // Scancode as a character, if possible.
+};
+```
+
+A few components need those events to function!
+
+#### Catching events from the outside
+
+Some components provide extra callbacks (actually a function pointer you can set) which you can use.
+
+An Example for the [Button Component](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#button-component):
+```cpp
+class ButtonComponent : public BaseComponent
+{
+    // ...
+
+    void (*mouseClickedCallBack)(BaseComponent*, MouseClickEventInfo);
+    // Will get called when a mouse event happens
+
+    void (*keyHitCallBack)(BaseComponent*, KeyHitEventInfo);
+    // Will get called when a key hit event happens.
+
+    // ...
+}
+```
+
+But not every class has these callbacks.
+
+What if you want to handle a rectangle being clicked?
+
+
+Well for that you can actually overwrite the internal handlers of any component.
+
+These function pointers exist in all [Base Components](https://github.com/marceldobehere/MaslOS-2/wiki/MaslOS2-GUI‐Framework#base-component).
+
+You can overwrite them with your own function pointers.
+
+
+Here is an example to catch and process all key inputs in a canvas component:
+
+```cpp
+void HandleKey(void* baseComponentInstance, KeyHitEventInfo event)
+{
+    // When a key event occurs, this function will be called 
+    // with the instance of the class which received the click 
+    // and the actual event information.
+}
+
+// -------------------------------------------------
+
+// ...
+
+// Create canvas
+guiInstance->CreateComponentWithId(1400, ComponentType::CANVAS);
+canvas = (CanvasComponent*)guiInstance->GetComponentFromId(1400);
+
+// Set properties
+canvas->position.x = 0;
+canvas->position.y = 0;
+canvas->size.IsXFixed = false;
+canvas->size.ScaledX = 1;
+canvas->size.IsYFixed = false;
+canvas->size.ScaledY = 1;
+canvas->bgColor = Colors.white;
+
+// Update and Clear
+canvas->CheckUpdates();
+canvas->Clear();
+
+// Overwrite the default KeyHandler for the canvas.
+canvas->KeyHitFunc = HandleKey;
+
+// ...
+```
+
+Be careful as some components like the box component will pass their event down to other components. 
+
+Overwriting these components will cause them to not do that anymore.
 
 
 ## The GUI Instance
