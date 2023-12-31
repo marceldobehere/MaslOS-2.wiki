@@ -319,7 +319,7 @@ canvas->KeyHitFunc = HandleKey;
 // ...
 ```
 
-Be careful as some components like the box component will pass their event down to other components. 
+Be careful as some components like the screen component will pass their event down to other components. 
 
 Overwriting these components will cause them to not do that anymore.
 
