@@ -919,42 +919,53 @@ class CanvasComponent
 
 
     void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside);
-    // 
+    // Will draw a square with a given size, color and which is either filled or has a 1 px border.
 
     void DrawSquare(int x, int y, int size, uint32_t col, bool fillInside, bool update);
-    // 
+    // Will draw a square with a given size, color and which is either filled or has a 1 px border and might update the screen.
 
 
     void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside);
-    // 
+    // Will draw a rectangle with a given size, color and which is either filled or has a 1 px border.
 
     void DrawRect(int x, int y, int w, int h, uint32_t col, bool fillInside, bool update);
-    // 
+    // Will draw a rectangle with a given size, color and which is either filled or has a 1 px border and might update the screen.
 
 
-    void DrawChar(int sX, int sY, uint32_t fg,  int size, char c);
-    // 
+    void DrawChar(int sX, int sY, uint32_t fg, int size, char c);
+    // This will draw a character at a specified position (sX, sY), a foreground color, no background color and with a size.
+    // NOTE: The size is an integer scale multiplier. 1 -> 100% of the original size, 2 -> 200%, 3 -> 300%, ...
 
     void DrawChar(int sX, int sY, uint32_t fg, uint32_t bg, int size, char c);
-    // 
+    // This will draw a character at a specified position (sX, sY), a foreground color, a background color and with a size.
+    // NOTE: The size is an integer scale multiplier. 1 -> 100% of the original size, 2 -> 200%, 3 -> 300%, ...
 
 
     void DrawText(int sX, int sY, uint32_t fg, uint32_t bg, int size, const char* text);
-    // 
+    // This will draw text at a specified position (sX, sY), a foreground color, no background color and with a size.
+    // NOTE: The size is an integer scale multiplier. 1 -> 100% of the original size, 2 -> 200%, 3 -> 300%, ...
 
     void DrawText(int sX, int sY, uint32_t col, int size, const char* text);
-    // 
+    // This will draw text at a specified position (sX, sY), a foreground color, a background color and with a size.
+    // NOTE: The size is an integer scale multiplier. 1 -> 100% of the original size, 2 -> 200%, 3 -> 300%, ...
 
 
     void DrawTri(int x1, int y1, int x2, int y2, int x3, int y3, uint32_t col, int size);
-    // 
+    // This will draw a triangle between three points with a color and a size.
+    // NOTE: The size is for each point on the line and starts at 0! 0 -> 1x1, 1 -> 3x3, 2 -> 5x5, ...
 
 
-    // Function to update specifc areas in the canvas
     void UpdateCanvas();
+    // Will update the entire canvas.
+
     void UpdateCanvas(int x, int y);
+    // Will update a pixel at a specified location.
+
     void UpdateCanvas(int x, int y, int w, int h);
+    // Will update a rectangle at a specified location.
+
     void UpdateCanvas(Field field);
+    // Will update a rectangle, defined by a field, at a specified location.
 };
 ```
 
