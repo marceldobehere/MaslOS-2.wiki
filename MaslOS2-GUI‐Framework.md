@@ -748,42 +748,88 @@ class TextComponent
 
 #### Advanced Text Component
 
+The advanced text component is an evolution from the simple text component. It provides a lot more features and is less update intensive.
+
+It also provides a console-like interface to write text.
+
+Essentially you write the text into the component using the print functions.
+
+The component also supports scrolling! 
+
+NOTE: If you want to scroll the text, you will need to alter the variables manually!
+
+NOTE: This component does not support printf style prints yet. (I will work on that soon-ish)
+
+
 The class is located in `<libm/gui/guiStuff/components/advancedText/advancedTextComponent.h>`.
 
 It looks like this:
 ```cpp
 class AdvancedTextComponent
 {
-    AdvancedTextComponent(uint32_t foregroundColor, uint32_t backgroundColor, ComponentSize size, BaseComponent* parent);
+    int32_t scrollX, scrollY;
+    // Scroll Position.
 
-    bool redirectToSerial;
-    int32_t scrollX, scrollY, oldScrollX, oldScrollY, oldHeight, oldWidth;
-    uint32_t backgroundColor;
     uint32_t foregroundColor;
-    List<List<ConsoleChar>*> textData;
-    ConsoleChar* tempPixels;
-    ConsoleChar* tempPixels2;
+    // Foreground Color.
+    uint32_t backgroundColor;
+    // Background Color.
 
-    void WriteText(const char* text);
-    bool RenderCalled;
+    List<List<ConsoleChar>*> textData;
+    // The actual text data used internally.
+
     void Reload();
+    // Will fully refresh the component. Will cause one big update.
+
     void DoRender();
-    void RenderCharChanges();
+    // Will check for text updates updates and render them
+
     void Clear();
-    void SetWindow(Window* window);
+    // Will clear all the text and update.
+
+    void Print(char chr);
+    // Will print a character.
+
+    void Print(const char* msg);
+    // Will print a message.
+
+    void Print(const char* msg, uint32_t col);
+    // Will print a message in a color.
+
+    void Print(const char* msg, const char* var);
+    // Will print a message and replace {} with another string.
+    // An example: Print("Hello, {}!", "Person") -> "Hello, Person!"
+
+    void Print(const char* msg, const char* var, uint32_t col);
+    // Will print a message in color and replace {} with another string.
+    // An example: Print("Hello, {}!", "Person") -> "Hello, Person!"
+
 
     void Println();
-    void Print(const char* msg);
-    void Print(const char* chrs, const char* var);
-    void Print(char chr);
-    void Print(const char* chrs, uint32_t col);
-    void Print(const char* chrs, const char* var, uint32_t col);
-    void DeleteLastCharInLine();
+    // Will print a new line.
 
     void Println(const char* msg);
-    void Println(const char* chrs, const char* var);
-    void Println(const char* chrs, uint32_t col);
-    void Println(const char* chrs, const char* var, uint32_t col);
+    // Will print a message and a new line.
+
+    void Println(const char* msg, uint32_t col);
+    // Will print a message in a color and a new line.
+
+    void Println(const char* msg, const char* var);
+    // Will print a message and replace {} with another string and then print a new line.
+    // An example: Print("Hello, {}!", "Person") -> "Hello, Person!"
+
+    void Println(const char* msg, const char* var, uint32_t col);
+    // Will print a message in a color and replace {} with another string and then print a new line.
+    // An example: Print("Hello, {}!", "Person") -> "Hello, Person!"
+
+
+    void DeleteLastCharInLine();
+    // This will delete the last char in the line if possible.
+    // NOTE: This can also be achieved by printing '\b'.
+
+
+    AdvancedTextComponent(uint32_t foregroundColor, uint32_t backgroundColor, ComponentSize size, BaseComponent* parent);
+    // This will construct a new instance with a given default foreground and background color, size and parent.
 };
 ```
 
