@@ -39,7 +39,7 @@ Some IDs are reserved or used by default, which you should change.
 The screen component has a default id of `1234`.
 
 Button Components create Subcomponents. 
-* The inner box component will have the id of `123400`.
+* The inner box component will have a random id. (This is due to conflict reasons)
 * The inner rectangle component will have the id of `123401`.
 * The inner text component will have the id of `123402`.
 * When creating buttons, you should update the Subcomponent ids.
