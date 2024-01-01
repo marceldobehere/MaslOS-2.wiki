@@ -455,11 +455,18 @@ void printlnf(const char* str, ...);
 void printf(const char* str, ...);
 
 
+void clear();
+// Will clear the screen.
+
+
 int read(); 
 // Returns a char or -1 if there is no data
 
 bool available();
 // Returns true if a char is avaiable to read.
+
+int bytesAvailable();
+// Returns how many chars/bytes are avaiable.
 
 
 void sendBytes(uint8_t* bytes, uint64_t size);
@@ -522,11 +529,18 @@ void printlnf(StdioInst* other, const char* str, ...);
 void printf(StdioInst* other, const char* str, ...);
 
 
+void clear(StdioInst* other);
+// Will clear the screen.
+
+
 int read(StdioInst* other);
 // Returns a char or -1 if there is no data
 
 bool available(StdioInst* other);
 // Returns true if a char is avaiable to read.
+
+int bytesAvailable(StdioInst* other);
+// Returns how many chars/bytes are avaiable.
 
 
 void sendBytes(uint8_t* bytes, uint64_t size, StdioInst* other);
