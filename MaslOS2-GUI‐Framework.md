@@ -443,6 +443,8 @@ Here is the code for a simple GUI program:
 #include <libm/wmStuff/wmStuff.h>
 #include <libm/cstrTools.h>
 #include <libm/heap/heap.h>
+#include <libm/rendering/Cols.h>
+#include <libm/syscallManager.h>
 
 using namespace GuiComponentStuff;
 
@@ -468,7 +470,7 @@ int main(int argc, char** argv)
 
     // Create the GUI Instance and initialize it
     GuiInstance* gui = new GuiInstance(window);
-    testGui->Init();
+    gui->Init();
 
     // Create a purple rectangle with the size 60x20 which is a child of the main screen component.
     RectangleComponent* testRect = new RectangleComponent(Colors.purple, ComponentSize(60, 20), gui->screen);
