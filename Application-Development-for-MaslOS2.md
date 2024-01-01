@@ -1166,12 +1166,12 @@ char* GetFolderPathFromFullPath(const char* path);
 "bruh:test/123/abc.txt" -> "test/123"
 ```
 
-## Syscalls
+## Other Syscalls
 There are several syscalls that have been covered already.
 
-The syscalls are located in `<libm/syscallManager.h>`.
-
 Here are the remaining ones:
+
+The syscalls are located in `<libm/syscallManager.h>`.
 
 ### Environment
 ```cpp
@@ -1204,7 +1204,10 @@ uint64_t getParentPid();
 // Returns the PID of the parent process or 0 if there is none.
 
 uint64_t envGetDesktopPid();
-// Returns the PID of the desktop, this is only needed internally for the GUI-Framework and wmStuff
+// Returns the PID of the desktop, this is only needed internally for the GUI-Framework and wmStuff.
+
+uint64_t envGetStartMenuPid();
+// Returns the PID of the start menu window, this is only needed internally for the desktop.
 
 bool pidExists(uint64_t pid);
 // Returns if there is a process with a given PID.
