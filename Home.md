@@ -1,1 +1,8 @@
-Welcome to the MaslOS-2 wiki!
+## Welcome to the MaslOS-2 wiki!
+
+This will have some infos on MaslOS2.
+
+
+For now I have made the wiki to add documentation for people that want to develop applications for MaslOS2.
+
+If you are interested, please take a look [here](https://github.com/marceldobehere/MaslOS-2/wiki/Application-Development-for-MaslOS2)!
