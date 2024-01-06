@@ -1557,6 +1557,14 @@ All assets will be packaged along with your finished executable. They will also 
 
 NOTE: Even if you don't have an assets folder in your source code, there will still be an empty one on the ramdisk.
 
+## Having a program icon
+Similar to assets you can have a little program icon that gets displayed in the taskbar.
+
+The image needs to be 24x24 pixels, can have transparency and needs to be in the [MBIF](https://github.com/marceldobehere/IMAGE-TO-MBIF) format.
+
+To add the icon, just put the file into your assets folder as `icon.mbif`.
+
+I plan on adding support for more image types later but for now its MBIF only.
 
 ## Other imporant things
 
