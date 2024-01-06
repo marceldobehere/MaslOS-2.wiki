@@ -1210,6 +1210,9 @@ const char* getWorkingPath();
 // The working path can be set by the caller process.
 // Should be freed after use!
 
+const char* getElfPath(uint64_t pid);
+// Will return a new string with the path of the elf of the given PID.
+// Should be freed after use!
 
 uint64_t getPid();
 // Returns the PID (process id) of this process.
