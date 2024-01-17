@@ -713,6 +713,10 @@ struct GenericMessagePacket
     // The packet type
 
     
+    GenericMessagePacket(uint64_t size, MessagePacketType type);
+    // Will create a GenericMessagePacket with the given type and size
+    // NOTE: the data will be random and not cleared, so you will need to set it before sending it!
+
     GenericMessagePacket(MessagePacketType type, uint8_t* data, uint64_t size);
     // Will create a GenericMessagePacket with the given type, data and size
     // NOTE: the data will be copied, so your original data will need to be freed if it was allocated!
