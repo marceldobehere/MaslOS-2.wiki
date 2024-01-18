@@ -903,9 +903,13 @@ class WindowBufferUpdatePacket
 
     WindowBufferUpdatePacket(int x, int y, int width, int height, uint64_t windowId, uint32_t* buffer);
     // This will create a packet with a copy of the buffer
+    WindowBufferUpdatePacket(int x, int y, int width, int height, uint64_t windowId, uint32_t* buffer, bool isRef);
+    // This will create a packet with a copy or reference of the buffer. (Depending on `isRef`)
+    // NOTE: If you use a reference, then do not free the source buffer before freeing the created WindowBufferUpdatePacket!
+
     WindowBufferUpdatePacket(GenericMessagePacket* genericMessagePacket);
     // This will create a packet with a reference to the message packet
-    // INFO: Do NOT free the source packet before freeing the created WindowBufferUpdatePacket!
+    // NOTE: Do NOT free the source packet before freeing the created WindowBufferUpdatePacket!
 
     GenericMessagePacket* ToGenericMessagePacket();
 
