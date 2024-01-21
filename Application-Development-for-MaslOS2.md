@@ -1595,11 +1595,11 @@ Libm also holds a few other things, which can be useful.
 ### Collections
 There are several collection classes.
 
-Note: The main issue with them is, that even though they are generic, your custom types will not work out of the box.
+NOTE: The main issue with them is, that even though they are generic, your custom types **will NOT work** out of the box!
 
 You would need to add a reference to your datatype in the include headers for the collection classes.
 
-They will work with most basic types though! (`int`, `float`, `double`, `void`, `long`, `void*`, `const char*`, etc.)
+They will work with most basic types though! (`int`, `float`, `double`, `short`, `char`, `long`, `void*`, `const char*`, etc.)
 
 #### List
 A List is a simple collection that holds items.
