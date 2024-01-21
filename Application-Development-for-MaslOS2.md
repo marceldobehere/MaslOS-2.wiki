@@ -973,7 +973,9 @@ You can get the global Mouse State using this function:
 MouseState* envGetMouseState();
 ```
 It will either return a new instance of `MouseState` or NULL.
-You will need to free the instance after use!
+
+NOTE: You will need to free the instance after use!
+
 
 The Mouse State looks like this:
 ```cpp
@@ -1344,11 +1346,16 @@ class Window
 
     // Status properties
     bool IsActive; 
-    // will be set from the outside normally
+    // Will be set from the outside normally
     // Active means that the window is currently selected in the desktop. (Normally will glow bright green)
 
     bool IsFrozen; 
-    // should be set from the inside if the window is frozen, currently being ignored.
+    // Should be set from the inside if the window is frozen, currently being ignored.
+
+    bool CaptureMouse;
+    // If set, the window will capture the mouse if it is active.
+    // This should be used with things like games.
+    // NOTE: The desktop will send MOUSE MOVE packets to the window with the relative offset of the mouse movement.
 
 
     // Colors
