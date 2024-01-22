@@ -1344,6 +1344,12 @@ class Window
     bool Resizeable;
     bool Closeable;
 
+    bool CaptureMouse;
+    // If set, the window will capture the mouse if it is active.
+    // This should be used with things like games.
+    // NOTE: The desktop will send MOUSE MOVE packets to the window with the relative offset of the mouse movement.
+
+
     // Status properties
     bool IsActive; 
     // Will be set from the outside normally
@@ -1352,11 +1358,9 @@ class Window
     bool IsFrozen; 
     // Should be set from the inside if the window is frozen, currently being ignored.
 
-    bool CaptureMouse;
-    // If set, the window will capture the mouse if it is active.
-    // This should be used with things like games.
-    // NOTE: The desktop will send MOUSE MOVE packets to the window with the relative offset of the mouse movement.
-
+    bool IsCapturing;
+    // Will be set from the outside normally.
+    // If true, the mouse is currently being captured by this window.
 
     // Colors
     uint32_t DefaultBorderColor;
