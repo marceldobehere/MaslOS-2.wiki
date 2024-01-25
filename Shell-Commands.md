@@ -36,7 +36,7 @@ This will get the mouse sensitivity.
 
 NOTE: The values are written as percents. (`get "mouse sens"` could return 100, which means 100%)
 
-##### `tsb ms`
+##### `"tsb ms"`
 This will get the time since boot in milliseconds.
 
 ### `set <name> <value>`
