@@ -1902,3 +1902,11 @@ There is no Sound-API for MaslOS2 yet.
 
 ## Networking
 There is no Networking in MaslOS2 yet. :(
+
+## Exceptions
+
+The `try-catch` infrastructure is currently not implemented and not avaible yet.
+
+If an exception occurs, it will close the program and report it on the screen and in the serial output.
+
+The exceptions are explained in detail [here](https://wiki.osdev.org/Exceptions).
