@@ -1241,6 +1241,14 @@ uint64_t envGetStartMenuPid();
 
 bool pidExists(uint64_t pid);
 // Returns if there is a process with a given PID.
+
+int envGetMouseSens();
+// Will get the current mouse sensitivity.
+// NOTE: Values are in percent, meaning that 100 means 100%.
+
+int envSetMouseSens(int sens);
+// Will try to set the mouse sensitivity and will return the new mouse sensitivity.
+// NOTE: Values are in percent, meaning that 100 means 100%.
 ```
 
 ### Pages (Dont touch)
