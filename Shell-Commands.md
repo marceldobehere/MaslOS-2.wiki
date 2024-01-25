@@ -36,8 +36,8 @@ This will get the mouse sensitivity.
 
 NOTE: The values are written as percents. (`get "mouse sens"` could return 100, which means 100%)
 
-##### ``
-A
+##### `tsb ms`
+This will get the time since boot in milliseconds.
 
 ### `set <name> <value>`
 Will try to set a setting to a value.
@@ -49,8 +49,6 @@ This will set the mouse sensitivity.
 
 NOTE: The values are written as percents. You should NOT use the '%' sign. (`set "mouse sens" 100` -> 100%)
 
-##### ``
-A
 
 ## FS Stuff
 
