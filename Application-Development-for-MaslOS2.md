@@ -373,6 +373,9 @@ The syscalls can be found in `<libm/syscallManager.h>`.
 ```cpp
 bool closeProcess(uint64_t pid);
 // Will close a process with a given PID.
+// NOTE: This can also close threads.
+// NOTE: If you close a thread, it will not close the parent process, 
+//       BUT if you close a process/thread it will close all child threads.
 
 uint64_t startProcess(const char* path, int argc, const char** argv, const char* workingDirectory);
 // Will try to start a process and return its PID or 0 if it failed.
@@ -385,6 +388,14 @@ uint64_t startProcess(const char* path, int argc, const char** argv, const char*
 uint64_t startFile(const char* path, const char* workingDirectory);
 // Will try to open the provided file with an appropriate program and return its PID or 0 if it failed.
 // You can pass it a working directory. (If not, you can just pass "", but NOT NULL).
+
+uint64_t startThread(void* func);
+// Will start a new thread with a given function as the entry point.
+// NOTE: The function needs to call programExit or something similar before returning, or else it will crash!
+
+void waitUntilThreadClosed(uint64_t pid);
+// Will wait until a thread (or process) was closed.
+// Is essentially just a `while(pidExists()) programYield();` loop
 ```
 
 
@@ -1299,20 +1310,27 @@ void globalCls();
 ```cpp
 void programExit(int code);
 // Will exit the program with a specified code.
+// NOTE: If this is called from within a thread, it will ONLY close the thread!
 
 void programCrash();
 // Will crash the program.
+// NOTE: If this is called from within a thread, it will ONLY crash the thread!
 
 void programYield();
 // Will yield the program. 
 // Essentially just give up its processing time for other programs.
 // Will resume after a few milliseconds normally.
+// NOTE: If this is called from within a thread, it will ONLY yield the thread!
 
 void programWait(int timeMs);
 // Will wait atleast `timeMs` milliseconds.
+// NOTE: If this is called from within a thread, it will ONLY pause the thread!
+
 
 void programWaitMsg();
 // Will wait until it gets a message (related to IPC and Stdio)
+// NOTE: If this is called from within a thread, it will ONLY pause the thread!
+
 
 int programSetPriority(int priority);
 // Will try to set the priority of the process and return the actual priority it now has.
@@ -1906,6 +1924,10 @@ template <typename T> class Lockable
 ## Multithreading
 MaslOS2 now supports basic multithreading!
 
+Threads are essentially just seperate processes that have a "parent" process and that share their memory space with it.
+
+Other than that, they are essentially seperate processes.
+
 It's very new and hasn't been tested too much, but the fundamental things seem to work.
 
 `Malloc`s and `Free`s should be thread safe too. All the rest is probably not threadsafe and you will need to create locks and stuff yourself!
@@ -1967,9 +1989,8 @@ If you want to close the whole program and not just the thread from within a thr
 
 (The mainPID is the process that created the thread, which could also be a thread technically)
 
-You can also do IPC with threads just fine, as they act like seperate processes for the most part.
+You can also do IPC with threads just fine, as they act like seperate processes for the most part. (NOTE: Tho this is **very** untested!)
 
-NOTE: IPC is not thread safe yet, aaaa!
 
 
 
