@@ -1903,6 +1903,74 @@ template <typename T> class Lockable
 };
 ```
 
+## Multithreading
+MaslOS2 now supports basic multithreading!
+
+It's very new and hasn't been tested too much, but the fundamental things seem to work.
+
+`Malloc`s and `Free`s should be thread safe too. All the rest is probably not threadsafe and you will need to create locks and stuff yourself!
+
+NOTE: This is still experimnental ig? So if you experience any issues, feel free to reach out / create an issue and I'll look into it!
+
+you can start a process with ``.
+
+
+Here is a simple example program:
+```cpp
+#include <libm/syscallManager.h>
+#include <libm/cstr.h>
+
+void threadTest();
+
+int val;
+
+int main(int argc, char** argv)
+{
+    val = 123;
+
+    // Prints out the value
+    serialPrint("VAL (1): ");
+    serialPrintLn(to_string(val));
+
+    // Starts a new thread with the entry point being the `threadTest` method.
+    uint64_t threadId = startThread((void*)threadTest);
+
+    // Waits until the thread has finished. (Uses the `pidExists` syscall internally)
+    waitUntilThreadClosed(threadId);
+
+    // Prints out the (hopefully modified) value
+    serialPrint("VAL (2): ");
+    serialPrintLn(to_string(val));
+
+    // exits the program
+    return 0;
+}
+
+// The multithreaded function
+void threadTest()
+{
+    serialPrintLn("<THREAD START>");
+    programWait(500);
+
+    // Will change the value to 456
+    serialPrintLn("Setting val to 456");
+    val = 456;
+
+    programWait(500);
+
+    serialPrintLn("<THREAD END>");
+    programExit(0); // NOTE: This will actually just close the thread and not the whole process!
+}
+```
+
+If you want to close the whole program and not just the thread from within a thread, you will need to get the `mainPID` of your thread and do `closeProcess(pid)`. 
+
+(The mainPID is the process that created the thread, which could also be a thread technically)
+
+You can also do IPC with threads just fine, as they act like seperate processes for the most part.
+
+NOTE: IPC is not thread safe yet, aaaa!
+
 
 
 ## Sound
