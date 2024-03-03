@@ -1995,7 +1995,9 @@ You can also do IPC with threads just fine, as they act like seperate processes 
 
 
 ## Sound
-There is no Sound-API for MaslOS2 yet.
+MaslOS2 has an Audio System, but it is currently kernel-only and WIP!
+
+So there is no Sound-API for applications yet.
 
 ## Networking
 There is no Networking in MaslOS2 yet. :(
