@@ -1995,9 +1995,51 @@ You can also do IPC with threads just fine, as they act like seperate processes 
 
 
 ## Sound
-MaslOS2 has an Audio System, but it is currently kernel-only and WIP!
+MaslOS2 has an Audio System, tho its still a bit WIP.
+Applications can use the Audio Interface which is located at `<libm/audio/audioInterface.h>`.
 
-So there is no Sound-API for applications yet.
+### Audio System
+The Audio System has a few important things needed to get audio working in your app:
+
+```cpp
+// You need to call one of the init functions to initialize the internal audio buffer and connection to the kernel.
+// The audio system is isolated per application.
+
+void initAudioStuff(int sampleRate, int sampleCount, int bitsPerSample, int channelCount);
+// This will initialize the audio system with an internal buffer, having the specified sample rate, sample count, etc.
+// It is recommended to have a sample count of 1/10th the sample rate, meaning a buffer with a time of 0.1s.
+// You can of course use more or less but this value is recommended.
+
+void initAudioStuff();
+// This will initialize the audio system with an internal 48kHz buffer with 4800 samples, 16 bits per sample and 2 channels.
+
+void initAudioStuff(Audio::AudioBuffer* buffer);
+// This will initialize the audio system with an internal buffer matching the buffer passed to it.
+
+
+void DoAudioCheck();
+// This method needs to be called every frame, or roughly every buffer duration or every event.
+// The kernel normally sends an event every time it requires data, 
+// so you could just call it every frame and have a `programWaitMsg` in the loop.
+
+Audio::BasicAudioDestination* globalAudioDest;
+// This is the Audio destination that is connected to the kernel and transmits the audio.
+// Any audio you want to play will have to be connected to it.
+```
+
+### Audio Components
+To interact with the Audio System, you need to use components, such as buffers or audio sources.
+The classes can be found in the internal audio header located at `<libm/audio/internal/audio.h>`.
+
+#### Audio Buffer
+A
+
+#### Basic Audio Source
+A
+
+#### Basic Audio Destination
+A
+
 
 ## Networking
 There is no Networking in MaslOS2 yet. :(
