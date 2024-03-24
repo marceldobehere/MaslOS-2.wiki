@@ -2040,6 +2040,59 @@ A
 #### Basic Audio Destination
 A
 
+### Example
+
+
+```cpp
+#include <libm/syscallManager.h>
+#include <libm/audio/audioInterface.h>
+
+int main(int argc, char** argv)
+{
+    // Initialise the audio system with default parameters
+    initAudioStuff();
+
+    // Create our Audiosource with a given sample rate, sample count, 16 bit and mono audio
+    int sampleRate = 44100;
+    int sampleCount = sampleRate * 1;
+    Audio::BasicAudioSource* audioSource = new Audio::BasicAudioSource(
+        Audio::AudioBuffer::Create16BitMonoBuffer(sampleRate, sampleCount)
+    );
+
+    // Connect it to the Global Audio Destination
+    audioSource->ConnectTo(globalAudioDest);
+
+
+    // Fill the buffer with some audio
+    // This creates a square wave slowly rising in pitch
+    uint16_t* arr = (uint16_t*)audioSource->buffer->data;
+    int dif = 20;
+    for (int i = 0; i < dif; i++)
+        Audio::FillArray(arr, (i * sampleCount)/dif, sampleCount/dif, ((1000*(i+1)) / dif), sampleRate);
+    
+
+    // Set the sample count and reset the samples sent
+    audioSource->buffer->sampleCount = sampleCount;
+    audioSource->samplesSent = 0;
+
+    // Set the ready to send flag
+    audioSource->readyToSend = true;
+
+
+    // Wait until the audio is done playing
+    bool exit = false;
+    while (!exit)
+    {
+        DoAudioCheck();
+        exit = !audioSource->readyToSend;
+        
+        programWaitMsg();
+    }
+
+    programWait(1000);
+    return 0;
+}
+```
 
 ## Networking
 There is no Networking in MaslOS2 yet. :(
