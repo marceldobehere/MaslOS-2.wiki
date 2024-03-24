@@ -2041,7 +2041,7 @@ A
 A
 
 ### Example
-
+This little example program will generate an audio buffer with a square wave and then play it and exit afterwards.
 
 ```cpp
 #include <libm/syscallManager.h>
@@ -2062,7 +2062,6 @@ int main(int argc, char** argv)
     // Connect it to the Global Audio Destination
     audioSource->ConnectTo(globalAudioDest);
 
-
     // Fill the buffer with some audio
     // This creates a square wave slowly rising in pitch
     uint16_t* arr = (uint16_t*)audioSource->buffer->data;
@@ -2080,16 +2079,14 @@ int main(int argc, char** argv)
 
 
     // Wait until the audio is done playing
-    bool exit = false;
-    while (!exit)
+    while (audioSource->readyToSend)
     {
         DoAudioCheck();
-        exit = !audioSource->readyToSend;
-        
         programWaitMsg();
     }
 
-    programWait(1000);
+    // Give it some time to finish playing before closing the task
+    programWait(200);
     return 0;
 }
 ```
