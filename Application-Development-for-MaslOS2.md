@@ -2007,8 +2007,8 @@ The Audio System has a few important things needed to get audio working in your 
 
 void initAudioStuff(int sampleRate, int sampleCount, int bitsPerSample, int channelCount);
 // This will initialize the audio system with an internal buffer, having the specified sample rate, sample count, etc.
-// It is recommended to have a sample count of 1/10th the sample rate, meaning a buffer with a time of 0.1s.
-// You can of course use more or less but this value is recommended.
+// It is recommended to have a sample count of 1/2 (or at least 1/5th) the sample rate, meaning a buffer with a time of 0.5s (or 0.5).
+// You can of course use more. (you can also use less but it is generally not recommended)
 
 void initAudioStuff();
 // This will initialize the audio system with an internal 48kHz buffer with 4800 samples, 16 bits per sample and 2 channels.
